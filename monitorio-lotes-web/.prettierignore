@@ -1,0 +1,11 @@
+.next
+out
+build
+node_modules
+pnpm-lock.yaml
+pnpm-workspace.yaml
+LICENSE.md
+tsconfig.json
+tsconfig.*.json
+next-env.d.ts
+.github/modernize
