@@ -1,19 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
-import { AppShell } from '@/layout/app-shell';
+import { AppShell } from '@lib/layout/app-shell';
+import StoreProvider from '@/lib/store/provider/StoreProvider';
+import { geistMono, geistSans } from './fonts';
+import { clsx } from 'clsx';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import '@/lib/fontawesome';
 import './globals.css';
-
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
 
 export const metadata: Metadata = {
   title: {
@@ -32,10 +24,20 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang={'es'}
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={
+        clsx(
+          geistSans.variable,
+          geistMono.variable,
+          'h-full antialiased',
+        )
+      }
     >
       <body className={'min-h-full flex flex-col'}>
-        <AppShell>{children}</AppShell>
+        <StoreProvider>
+          <AppShell>
+            {children}
+          </AppShell>
+        </StoreProvider>
       </body>
     </html>
   );

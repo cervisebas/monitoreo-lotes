@@ -5,6 +5,7 @@ export type NavItem = {
   href: string;
   label: string;
   icon: IconDefinition;
+  fullcontent?: boolean;
 };
 
 export const navItems: NavItem[] = [
@@ -12,6 +13,7 @@ export const navItems: NavItem[] = [
     href: '/map',
     label: 'Mapa',
     icon: faMap,
+    fullcontent: true,
   },
   {
     href: '/test2',
@@ -20,10 +22,6 @@ export const navItems: NavItem[] = [
   },
 ];
 
-export function getPageTitle(pathname: string): string {
-  const activeItem = navItems.find(
-    (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
-  );
-
-  return activeItem?.label ?? 'Panel';
+export function getPageInfo(pathname: string) {
+  return navItems.find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`));
 }

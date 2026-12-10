@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ClientMap from './components/ClientMapLoader';
 
 export const metadata: Metadata = {
   title: 'Mapa',
@@ -6,8 +7,8 @@ export const metadata: Metadata = {
 
 export default function MapPage() {
   return (
-    <div>
-
-    </div>
+    <main className={'size-full'}>
+      <ClientMap />
+    </main>
   );
 }

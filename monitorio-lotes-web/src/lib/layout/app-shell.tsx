@@ -2,10 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { Header } from '@/layout/header';
-import { Sidebar } from '@/layout/sidebar';
-import { useMediaQuery } from '@/hooks/useMediaQuery';
-import { getPageTitle } from '@/constants/navigation';
+import { Header } from '@lib/layout/header';
+import { Sidebar } from '@lib/layout/sidebar';
+import { useMediaQuery } from '@lib/hooks/useMediaQuery';
+import { getPageInfo } from '@lib/constants/navigation';
+import clsx from 'clsx';
 
 type AppShellProps = {
   children: React.ReactNode;
@@ -19,6 +20,7 @@ export function AppShell({ children }: AppShellProps) {
     pathname,
   });
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const pageInfo = getPageInfo(pathname);
 
   // Se cierra solo si cambia la ruta, sin efectos ni renders en cascada.
   const isSidebarOpen = sidebarState.open && sidebarState.pathname === pathname;
@@ -67,7 +69,7 @@ export function AppShell({ children }: AppShellProps) {
           tabIndex={-1}
           onClick={closeSidebar}
           className={
-            'fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm md:hidden'
+            'fixed inset-0 z-998 bg-slate-900/40 backdrop-blur-sm md:hidden'
           }
         />
       )}
@@ -80,7 +82,7 @@ export function AppShell({ children }: AppShellProps) {
 
       <div className={'flex min-w-0 flex-1 flex-col'}>
         <Header
-          title={getPageTitle(pathname)}
+          title={pageInfo?.label ?? '-'}
           isSidebarOpen={isSidebarOpen}
           onOpenMenu={openSidebar}
           menuButtonRef={menuButtonRef}
@@ -88,9 +90,25 @@ export function AppShell({ children }: AppShellProps) {
 
         <main
           id={'contenido'}
-          className={'flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8'}
+          className={
+            clsx(
+              'flex-1',
+              {
+                'px-4 py-6 sm:px-6 sm:py-8 lg:px-8': !pageInfo?.fullcontent,
+              },
+            )
+          }
         >
-          <div className={'mx-auto w-full max-w-5xl'}>{children}</div>
+          <div
+            className={
+              clsx({
+                'mx-auto w-full max-w-5xl': !pageInfo?.fullcontent,
+                'size-full': pageInfo?.fullcontent,
+              })
+            }
+          >
+            {children}
+          </div>
         </main>
       </div>
     </div>
