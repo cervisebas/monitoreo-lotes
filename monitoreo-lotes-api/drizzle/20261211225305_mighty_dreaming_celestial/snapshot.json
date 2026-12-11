@@ -1,0 +1,583 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b3dffdf6-c35e-4cb7-ba77-7f6cc5f10630",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "cultivo"
+      ],
+      "writes": [
+        "s|tbl|public.cultivo",
+        "n|tbl|public.cultivo",
+        "e|tbl|public.cultivo",
+        "n|rel|public.cultivo",
+        "n|type|public.cultivo",
+        "n|rel|public.cultivo_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "imagenes_monitoreo"
+      ],
+      "writes": [
+        "s|tbl|public.imagenes_monitoreo",
+        "n|tbl|public.imagenes_monitoreo",
+        "e|tbl|public.imagenes_monitoreo",
+        "n|rel|public.imagenes_monitoreo",
+        "n|type|public.imagenes_monitoreo",
+        "n|rel|public.imagenes_monitoreo_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "lotes"
+      ],
+      "writes": [
+        "s|tbl|public.lotes",
+        "n|tbl|public.lotes",
+        "e|tbl|public.lotes",
+        "n|rel|public.lotes",
+        "n|type|public.lotes",
+        "n|rel|public.lotes_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "monitoreo"
+      ],
+      "writes": [
+        "s|tbl|public.monitoreo",
+        "n|tbl|public.monitoreo",
+        "e|tbl|public.monitoreo",
+        "n|rel|public.monitoreo",
+        "n|type|public.monitoreo",
+        "n|rel|public.monitoreo_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "plagas"
+      ],
+      "writes": [
+        "s|tbl|public.plagas",
+        "n|tbl|public.plagas",
+        "e|tbl|public.plagas",
+        "n|rel|public.plagas",
+        "n|type|public.plagas",
+        "n|rel|public.plagas_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "imagenes_monitoreo"
+      ],
+      "writes": [
+        "s|fk|public.imagenes_monitoreo.imagenes_monitoreo_id_monitoreo_monitoreo_id_fkey",
+        "n|fk|public.imagenes_monitoreo.imagenes_monitoreo_id_monitoreo_monitoreo_id_fkey",
+        "e|fk|public.imagenes_monitoreo.imagenes_monitoreo_id_monitoreo_monitoreo_id_fkey",
+        "n|con|public.imagenes_monitoreo.imagenes_monitoreo_id_monitoreo_monitoreo_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.imagenes_monitoreo",
+        "n|sch|public",
+        "n|tbl|public.monitoreo",
+        "n|sch|public",
+        "n|col|public.imagenes_monitoreo.id_monitoreo",
+        "n|col|public.monitoreo.id",
+        "e|uniqueness|public.monitoreo.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "lotes"
+      ],
+      "writes": [
+        "s|fk|public.lotes.lotes_id_cultivo_cultivo_id_fkey",
+        "n|fk|public.lotes.lotes_id_cultivo_cultivo_id_fkey",
+        "e|fk|public.lotes.lotes_id_cultivo_cultivo_id_fkey",
+        "n|con|public.lotes.lotes_id_cultivo_cultivo_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.lotes",
+        "n|sch|public",
+        "n|tbl|public.cultivo",
+        "n|sch|public",
+        "n|col|public.lotes.id_cultivo",
+        "n|col|public.cultivo.id",
+        "e|uniqueness|public.cultivo.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "monitoreo"
+      ],
+      "writes": [
+        "s|fk|public.monitoreo.monitoreo_id_lote_lotes_id_fkey",
+        "n|fk|public.monitoreo.monitoreo_id_lote_lotes_id_fkey",
+        "e|fk|public.monitoreo.monitoreo_id_lote_lotes_id_fkey",
+        "n|con|public.monitoreo.monitoreo_id_lote_lotes_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.monitoreo",
+        "n|sch|public",
+        "n|tbl|public.lotes",
+        "n|sch|public",
+        "n|col|public.monitoreo.id_lote",
+        "n|col|public.lotes.id",
+        "e|uniqueness|public.lotes.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "monitoreo"
+      ],
+      "writes": [
+        "s|fk|public.monitoreo.monitoreo_id_plaga_plagas_id_fkey",
+        "n|fk|public.monitoreo.monitoreo_id_plaga_plagas_id_fkey",
+        "e|fk|public.monitoreo.monitoreo_id_plaga_plagas_id_fkey",
+        "n|con|public.monitoreo.monitoreo_id_plaga_plagas_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.monitoreo",
+        "n|sch|public",
+        "n|tbl|public.plagas",
+        "n|sch|public",
+        "n|col|public.monitoreo.id_plaga",
+        "n|col|public.plagas.id",
+        "e|uniqueness|public.plagas.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "cultivo",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "imagenes_monitoreo",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "lotes",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "monitoreo",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "plagas",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "cultivo",
+      "name": "id",
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cultivo",
+      "name": "nombre",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "cultivo",
+      "name": "update_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "imagenes_monitoreo",
+      "name": "id_monitoreo",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "imagenes_monitoreo",
+      "name": "archivo",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lotes",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lotes",
+      "name": "nombre",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lotes",
+      "name": "id_cultivo",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "lotes",
+      "name": "update_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "monitoreo",
+      "name": "id",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "monitoreo",
+      "name": "id_lote",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "monitoreo",
+      "name": "id_plaga",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "monitoreo",
+      "name": "conteo",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "monitoreo",
+      "name": "observacion",
+      "type": "varchar(512)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "monitoreo",
+      "name": "update_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "plagas",
+      "name": "id",
+      "type": "serial",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "plagas",
+      "name": "nombre",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "plagas",
+      "name": "update_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "imagenes_monitoreo",
+      "name": "imagenes_monitoreo_id_monitoreo_monitoreo_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "id_monitoreo"
+      ],
+      "schemaTo": "public",
+      "tableTo": "monitoreo",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "lotes",
+      "name": "lotes_id_cultivo_cultivo_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "id_cultivo"
+      ],
+      "schemaTo": "public",
+      "tableTo": "cultivo",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "monitoreo",
+      "name": "monitoreo_id_lote_lotes_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "id_lote"
+      ],
+      "schemaTo": "public",
+      "tableTo": "lotes",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "monitoreo",
+      "name": "monitoreo_id_plaga_plagas_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "id_plaga"
+      ],
+      "schemaTo": "public",
+      "tableTo": "plagas",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "imagenes_monitoreo",
+      "name": "imagenes_monitoreo_pkey",
+      "columns": [
+        "id_monitoreo",
+        "archivo"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "cultivo",
+      "name": "cultivo_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "lotes",
+      "name": "lotes_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "monitoreo",
+      "name": "monitoreo_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "plagas",
+      "name": "plagas_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    }
+  ]
+}
