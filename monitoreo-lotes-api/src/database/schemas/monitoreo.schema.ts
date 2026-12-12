@@ -3,7 +3,7 @@ import { lotes } from './lote.schema.js';
 import { plagas } from './plaga.schema.js';
 
 export const monitoreo = pgTable('monitoreo', {
-  id: integer('id').primaryKey(),
+  id: integer('id').primaryKey().unique(),
   idLote: integer('id_lote')
     .notNull()
     .references(() => lotes.id),

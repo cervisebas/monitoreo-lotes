@@ -18,7 +18,8 @@
     "skipLibCheck": true,
     "strict": true,
     "strictPropertyInitialization": false,
-    "types": ["vitest/globals", "node", "./env.d.ts"],
+    "types": ["vitest/globals", "node", "multer", "./env.d.ts"],
+    "resolveJsonModule": true,
     "paths": {
       "@/*": ["./src/*"],
       "@assets/*": ["./src/assets/*"],

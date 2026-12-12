@@ -3,7 +3,7 @@ import { cultivos } from './cultivo.schema.js';
 
 export const lotes = pgTable('lotes', {
   id: integer('id').primaryKey(),
-  nombre: varchar('nombre', { length: 255 }).notNull(),
+  nombre: varchar('nombre', { length: 255 }).notNull().unique(),
   idCultivo: integer('id_cultivo')
     .notNull()
     .references(() => cultivos.id),

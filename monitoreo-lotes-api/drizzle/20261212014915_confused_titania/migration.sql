@@ -12,13 +12,13 @@ CREATE TABLE "imagenes_monitoreo" (
 --> statement-breakpoint
 CREATE TABLE "lotes" (
 	"id" integer PRIMARY KEY,
-	"nombre" varchar(255) NOT NULL,
+	"nombre" varchar(255) NOT NULL UNIQUE,
 	"id_cultivo" integer NOT NULL,
 	"update_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "monitoreo" (
-	"id" integer PRIMARY KEY,
+	"id" integer PRIMARY KEY UNIQUE,
 	"id_lote" integer NOT NULL,
 	"id_plaga" integer NOT NULL,
 	"conteo" integer DEFAULT 0 NOT NULL,
@@ -28,7 +28,7 @@ CREATE TABLE "monitoreo" (
 --> statement-breakpoint
 CREATE TABLE "plagas" (
 	"id" serial PRIMARY KEY,
-	"nombre" varchar(255) NOT NULL,
+	"nombre" varchar(255) NOT NULL UNIQUE,
 	"update_at" timestamp with time zone DEFAULT now() NOT NULL
 );
 --> statement-breakpoint

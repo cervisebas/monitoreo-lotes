@@ -2,9 +2,11 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
 import { initializeDatabase } from '@/database/migrate.js';
+import { syncPlots } from './tasks/syncPlots.js';
 
 async function bootstrap() {
   await initializeDatabase();
+  await syncPlots();
 
   const app = await NestFactory.create(AppModule);
 

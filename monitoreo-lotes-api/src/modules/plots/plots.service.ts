@@ -1,6 +1,8 @@
 import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import path from 'path';
 import fs from 'fs';
+import { db } from '@/database/index.js';
+import { lotes } from '@/database/schemas.js';
 
 @Injectable()
 export class PlotsService {
@@ -36,5 +38,9 @@ export class PlotsService {
 
       throw new InternalServerErrorException('No se pudo leer el archivo');
     }
+  }
+
+  public getPlotList() {
+    return db.select().from(lotes);
   }
 }

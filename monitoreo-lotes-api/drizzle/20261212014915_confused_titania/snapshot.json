@@ -2,7 +2,7 @@
   "type": "base",
   "version": "10",
   "dialect": "postgres",
-  "id": "b3dffdf6-c35e-4cb7-ba77-7f6cc5f10630",
+  "id": "8e3e1fcd-7d15-4f5d-aca6-1b0131a24505",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -58,7 +58,8 @@
         "e|tbl|public.lotes",
         "n|rel|public.lotes",
         "n|type|public.lotes",
-        "n|rel|public.lotes_pkey"
+        "n|rel|public.lotes_pkey",
+        "n|rel|public.lotes_nombre_key"
       ],
       "reads": [
         "n|sch|public"
@@ -77,7 +78,8 @@
         "e|tbl|public.monitoreo",
         "n|rel|public.monitoreo",
         "n|type|public.monitoreo",
-        "n|rel|public.monitoreo_pkey"
+        "n|rel|public.monitoreo_pkey",
+        "n|rel|public.monitoreo_id_key"
       ],
       "reads": [
         "n|sch|public"
@@ -96,7 +98,8 @@
         "e|tbl|public.plagas",
         "n|rel|public.plagas",
         "n|type|public.plagas",
-        "n|rel|public.plagas_pkey"
+        "n|rel|public.plagas_pkey",
+        "n|rel|public.plagas_nombre_key"
       ],
       "reads": [
         "n|sch|public"
@@ -578,6 +581,39 @@
       ],
       "nameExplicit": false,
       "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "lotes",
+      "name": "lotes_nombre_key",
+      "nameExplicit": false,
+      "columns": [
+        "nombre"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "monitoreo",
+      "name": "monitoreo_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "plagas",
+      "name": "plagas_nombre_key",
+      "nameExplicit": false,
+      "columns": [
+        "nombre"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
     }
   ]
 }

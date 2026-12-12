@@ -4,6 +4,6 @@ import { MonitoringService } from './monitoring.service.js';
 
 @Module({
   controllers: [MonitoringController],
-  providers: [MonitoringService]
+  providers: [MonitoringService],
 })
 export class MonitoringModule {}
