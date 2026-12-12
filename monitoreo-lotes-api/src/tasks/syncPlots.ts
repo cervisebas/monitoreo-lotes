@@ -35,10 +35,12 @@ export async function syncPlots() {
 
   // Crear lotes
   const _lotes = Array.from(lotesJson['features']).map((item: any) => {
+    const properties = item['properties'];
+
     return {
-      id: item['id'],
-      nombre: item['nombre'],
-      idCultivo: _cultivos_map.get(item['cultivo']) ?? 0,
+      id: properties['id'],
+      nombre: properties['nombre'],
+      idCultivo: _cultivos_map.get(properties['cultivo']) ?? 0,
     };
   });
 
@@ -48,7 +50,7 @@ export async function syncPlots() {
     .onConflictDoUpdate({
       target: [lotes.nombre],
       set: {
-        idCultivo: sql`excluded.idCultivo`,
+        idCultivo: sql`excluded.id_cultivo`,
       },
     });
 
