@@ -1,14 +1,16 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { MapContainer, Marker, TileLayer } from 'react-leaflet';
+import { MapContainer, Marker } from 'react-leaflet';
 import { useGeolocation } from '../hooks/useGeolocation';
 import { MapIcon } from '../constants/MapIcon';
 import { Map, Marker as NativeMarker } from 'leaflet';
 import { ManualLocation } from './ManualLocation';
 import { MapAlerts } from './MapAlerts';
 import 'leaflet/dist/leaflet.css';
+import 'leaflet.offline';
 import '../styles/map.css';
+import OfflineTileLayer from './OfflineTileLayer';
 
 export default function ClientMapContent() {
   const {
@@ -32,7 +34,6 @@ export default function ClientMapContent() {
   useEffect(() => {
     setTimeout(() => {
       if (watching) {
-        console.log(refMap.current);
         refMap.current?.flyTo(
           {
             lat: latitude,
@@ -66,13 +67,15 @@ export default function ClientMapContent() {
       <MapContainer
         ref={refMap}
         className={'size-full z-50'}
-        center={[51.505, -0.09]}
+        center={[0, 0]}
         zoom={13}
       // scrollWheelZoom={false}
       >
-        <TileLayer
-          // attribution={'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}
+
+        <OfflineTileLayer
           url={'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'}
+          maxZoom={20}
+          parallel={4}
         />
 
         <Marker
