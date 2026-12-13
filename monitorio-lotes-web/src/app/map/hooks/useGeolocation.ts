@@ -8,43 +8,97 @@ export function useGeolocation() {
   const dispatch = useAppDispatch();
 
   const [watching, setWatching] = useState(false);
+  const [requesting, setRequesting] = useState(false);
+  const [showPermissionPrompt, setShowPermissionPrompt] = useState(false);
+
+  function requestPermission() {
+    dispatch(locationActions.setError(''));
+    setRequesting(true);
+  }
 
   useEffect(() => {
-    const event = navigator.geolocation.watchPosition(
-      (position) => {
-        setWatching(true);
+    let status: PermissionStatus | undefined;
 
-        const { latitude, longitude, heading } = position.coords;
-        dispatch(locationActions.setPermissions(true));
-        dispatch(
-          locationActions.setCoordinates({
-            heading: heading,
-            latitude: latitude,
-            longitude: longitude,
-          }),
-        );
-      },
-      (error) => {
-        const msg = getGeolocationError(error);
-        dispatch(locationActions.setError(msg));
-        
-        if (error.PERMISSION_DENIED) {
-          dispatch(locationActions.deniedPermissions());
-        }
-      },
-      {
-        enableHighAccuracy: true,
-        timeout: 10000,
-        maximumAge: 2000,
-      },
-    );
+    const syncPermission = () => {
+      const granted = status?.state === 'granted';
+
+      setShowPermissionPrompt(!granted);
+      setRequesting(granted);
+
+      if (!granted) {
+        setWatching(false);
+      }
+    };
+
+    const permissionQuery: Promise<PermissionStatus> = navigator.permissions
+      ? navigator.permissions.query({ name: 'geolocation' })
+      : Promise.reject(new Error('Permissions API no disponible'));
+
+    permissionQuery
+      .then((permissionStatus) => {
+        status = permissionStatus;
+        status.addEventListener('change', syncPermission);
+        syncPermission();
+      })
+      .catch(() => {
+        setShowPermissionPrompt(true);
+      });
 
     return () => {
-      navigator.geolocation.clearWatch(event);
+      status?.removeEventListener('change', syncPermission);
     };
-  }, [dispatch]);
+  }, []);
+
+  useEffect(() => {
+    let event: number | undefined = undefined;
+
+    if (requesting) {
+      event = navigator.geolocation.watchPosition(
+        (position) => {
+          setWatching(true);
+          setShowPermissionPrompt(false);
+
+          const { latitude, longitude, heading } = position.coords;
+          dispatch(locationActions.setPermissions(true));
+          dispatch(locationActions.setError(''));
+          dispatch(
+            locationActions.setCoordinates({
+              heading: heading,
+              latitude: latitude,
+              longitude: longitude,
+            }),
+          );
+        },
+        (error) => {
+          const msg = getGeolocationError(error);
+          dispatch(locationActions.setError(msg));
+
+          if (error.code === error.PERMISSION_DENIED) {
+            dispatch(locationActions.deniedPermissions());
+            setRequesting(false);
+            setShowPermissionPrompt(true);
+          }
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 2000,
+        },
+      );
+    }
+
+    return () => {
+      if (event) {
+        navigator.geolocation.clearWatch(event);
+      }
+    };
+  }, [requesting, dispatch]);
 
   return {
+    requesting: requesting,
+    requestPermission: requestPermission,
+    showPermissionPrompt: showPermissionPrompt,
+
     error: location.error,
     watching: watching,
     heading: location.heading,
