@@ -12,3 +12,10 @@ export type { DialogLoadingProps } from '@lib/components/dialog-loading';
 
 export { BottomSheet } from '@lib/components/bottom-sheet';
 export type { BottomSheetProps } from '@lib/components/bottom-sheet';
+
+export { StatusMessage } from '@lib/components/status-message';
+export type {
+  StatusMessageProps,
+  StatusMessageSize,
+  StatusMessageVariant,
+} from '@lib/components/status-message';

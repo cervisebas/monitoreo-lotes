@@ -10,6 +10,12 @@ async function bootstrap() {
 
   const app = await NestFactory.create(AppModule);
 
+  // Permite que el frontend (por ejemplo http://localhost:3000) consuma la API.
+  app.enableCors({
+    origin: process.env.CORS_ORIGIN?.split(',') ?? true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  });
+
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
