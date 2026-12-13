@@ -28,7 +28,7 @@ const locationSlice = createSlice({
       state.manualLocation.enabled = true;
     },
     disableManualCoordinates: (state) => {
-      state.manualLocation.enabled = true;
+      state.manualLocation.enabled = false;
     },
     setManualCoordinates: (state, val) => {
       state.manualLocation.latitude = val.payload['latitude'];

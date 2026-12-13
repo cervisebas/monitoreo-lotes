@@ -111,5 +111,6 @@ export function useGeolocation() {
     heading: location.heading,
     latitude: location.latitude,
     longitude: location.longitude,
+    manualLocation: location.manualLocation,
   };
 }

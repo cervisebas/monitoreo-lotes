@@ -19,3 +19,16 @@ export type {
   StatusMessageSize,
   StatusMessageVariant,
 } from '@lib/components/status-message';
+
+export { Button } from '@lib/components/button';
+export type {
+  ButtonProps,
+  ButtonSize,
+  ButtonVariant,
+} from '@lib/components/button';
+
+export { Switch } from '@lib/components/switch';
+export type { SwitchProps } from '@lib/components/switch';
+
+export { TextField } from '@lib/components/text-field';
+export type { TextFieldProps } from '@lib/components/text-field';
