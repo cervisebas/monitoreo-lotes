@@ -7,9 +7,9 @@ import { faLocationCrosshairs } from '@fortawesome/free-solid-svg-icons';
 import { useGeolocation } from '../hooks/useGeolocation';
 import { LoadingActivity, StatusMessage } from '@/lib/components';
 import { MapIcon } from '../constants/MapIcon';
-import { Map } from 'leaflet';
+import { Map, Marker as NativeMarker } from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import 'leaflet-rotatedmarker';
+import '../styles/map.css';
 
 export default function ClientMapContent() {
   const {
@@ -22,7 +22,10 @@ export default function ClientMapContent() {
     requestPermission,
     showPermissionPrompt,
   } = useGeolocation();
+
   const refMap = useRef<Map>(null);
+  const refMarker = useRef<NativeMarker>(null);
+
 
   const permissionPending = showPermissionPrompt && !watching;
   const showRequestCard = permissionPending && !requesting;
@@ -46,6 +49,11 @@ export default function ClientMapContent() {
     }, 500);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [watching]);
+
+  useEffect(() => {
+    const element = refMarker.current?.getElement();
+    element?.style.setProperty('--heading', `${heading}deg`);
+  }, [heading]);
 
   return (
     <div className={'size-full relative overflow-hidden'}>
@@ -128,7 +136,7 @@ export default function ClientMapContent() {
         className={'size-full z-50'}
         center={[51.505, -0.09]}
         zoom={13}
-        // scrollWheelZoom={false}
+      // scrollWheelZoom={false}
       >
         <TileLayer
           // attribution={'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}
@@ -136,11 +144,11 @@ export default function ClientMapContent() {
         />
 
         <Marker
+          ref={refMarker}
           position={{
             lat: latitude,
             lng: longitude,
           }}
-          rotationAngle={heading}
           icon={
             heading !== undefined && heading !== null && !isNaN(heading)
               ? MapIcon.NavIcon

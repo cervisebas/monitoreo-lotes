@@ -1,5 +1,5 @@
 import { useAppDispatch, useAppSelector } from '@/lib/store/hooks';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getGeolocationError } from '../utils/getGeolocationError';
 import { locationActions } from '@/lib/store/slices/locationSlice';
 
@@ -10,6 +10,8 @@ export function useGeolocation() {
   const [watching, setWatching] = useState(false);
   const [requesting, setRequesting] = useState(false);
   const [showPermissionPrompt, setShowPermissionPrompt] = useState(false);
+
+  const lastHeading = useRef<number | null>(null);
 
   function requestPermission() {
     dispatch(locationActions.setError(''));
@@ -59,11 +61,16 @@ export function useGeolocation() {
           setShowPermissionPrompt(false);
 
           const { latitude, longitude, heading } = position.coords;
+
+          if (heading) {
+            lastHeading.current = heading;
+          }
+
           dispatch(locationActions.setPermissions(true));
           dispatch(locationActions.setError(''));
           dispatch(
             locationActions.setCoordinates({
-              heading: heading,
+              heading: heading ?? lastHeading.current,
               latitude: latitude,
               longitude: longitude,
             }),

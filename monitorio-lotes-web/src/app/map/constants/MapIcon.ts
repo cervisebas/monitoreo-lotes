@@ -6,8 +6,13 @@ const LocationIcon = L.icon({
   iconAnchor: [20, 20],
 });
 
-const NavIcon = L.icon({
-  iconUrl: './assets/nav-icon.webp',
+const NavIcon = L.divIcon({
+  html: `
+    <div class="navigation-marker__rotation">
+      <img src="./assets/nav-icon.webp" />
+    </div>
+  `,
+  className: 'navigation-marker',
   iconSize: [40, 40],
   iconAnchor: [20, 20],
 });
