@@ -1,29 +1,44 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
+'use client';
+
+import React, {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+} from 'react';
 import { GeoJSON } from 'react-leaflet';
 import { refLoteActionsSheet } from '../constants/Refs';
 import { syncGeoJsonData } from '../scripts/syncGeoJsonData';
+import { useAppDispatch, useAppSelector } from '@/lib/store/hooks';
+import {
+  geoJsonActions,
+  selectGeoJsonData,
+} from '@/lib/store/slices/geoJsonSlice';
 
 export interface GeoJsonMapRef {
   reload(): void;
 }
 
-export const GeoJsonMap = forwardRef(function (_props: object, ref: React.Ref<GeoJsonMapRef>) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const [geojson, setGeojson] = useState<any | null>(null);
+export const GeoJsonMap = forwardRef(function (
+  _props: object,
+  ref: React.Ref<GeoJsonMapRef>,
+) {
+  const dispatch = useAppDispatch();
+  const geojson = useAppSelector(selectGeoJsonData);
 
-  const checkAndDownloadGeoJson = () => {
+  const checkAndDownloadGeoJson = useCallback(() => {
     syncGeoJsonData()
       .then((value) => {
-        setGeojson(value);
+        dispatch(geoJsonActions.setData(value));
       })
       .catch((error) => {
         console.error(error);
       });
-  };
+  }, [dispatch]);
 
   useEffect(() => {
     checkAndDownloadGeoJson();
-  }, []);
+  }, [checkAndDownloadGeoJson]);
 
   useImperativeHandle(ref, () => ({
     reload() {
@@ -35,6 +50,7 @@ export const GeoJsonMap = forwardRef(function (_props: object, ref: React.Ref<Ge
     <React.Fragment>
       {geojson && (
         <GeoJSON
+          key={JSON.stringify(geojson)}
           data={geojson}
           style={{
             color: '#3388ff',

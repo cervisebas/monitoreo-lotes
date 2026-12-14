@@ -7,6 +7,7 @@ import { MapIcon } from '../constants/MapIcon';
 import { ManualLocation } from './ManualLocation';
 import { MapAlerts } from './MapAlerts';
 import { GeoJsonMap } from './GeoJsonMap';
+import { DetectLocationWithinLote } from './DetectLocationWithinLote';
 import { refGeoJsonMap, refLoteActionsSheet, refMap, refMarker } from '../constants/Refs';
 import { LoteActionsSheet } from '../panel/LoteActionsSheet';
 import { MoreOptions } from './MoreOptions';
@@ -14,6 +15,7 @@ import OfflineTileLayer from './OfflineTileLayer';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.offline';
 import '../styles/map.css';
+import { AddNewMonitoring } from './AddNewMonitoring';
 
 export default function ClientMapContent() {
   const {
@@ -93,6 +95,9 @@ export default function ClientMapContent() {
 
         <GeoJsonMap ref={refGeoJsonMap} />
       </MapContainer>
+      <AddNewMonitoring />
+
+      <DetectLocationWithinLote />
 
       <MoreOptions />
       <ManualLocation />

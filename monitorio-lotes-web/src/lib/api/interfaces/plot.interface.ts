@@ -6,10 +6,17 @@
 export type GeoJsonPosition = [number, number];
 
 /** Geometría de un lote (la API sólo devuelve polígonos). */
-export interface PlotGeometry {
-  type: 'Polygon' | 'MultiPolygon';
-  coordinates: GeoJsonPosition[][] | GeoJsonPosition[][][];
+export interface PlotPolygonGeometry {
+  type: 'Polygon';
+  coordinates: GeoJsonPosition[][];
 }
+
+export interface PlotMultiPolygonGeometry {
+  type: 'MultiPolygon';
+  coordinates: GeoJsonPosition[][][];
+}
+
+export type PlotGeometry = PlotPolygonGeometry | PlotMultiPolygonGeometry;
 
 /** Propiedades incluidas en cada feature del archivo GeoJSON. */
 export interface PlotProperties {
