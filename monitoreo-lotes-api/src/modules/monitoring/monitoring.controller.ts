@@ -4,6 +4,7 @@ import {
   Get,
   Param,
   Post,
+  Res,
   UploadedFiles,
   UseInterceptors,
 } from '@nestjs/common';
@@ -48,5 +49,14 @@ export class MonitoringController {
   @Get(':plot_id')
   public async getMonitoringListWithPlotId(@Param('plot_id') plot_id: string) {
     return await this.monitoringService.monitoringList(Number(plot_id));
+  }
+
+  @Get('image/:name_file')
+  public getImageFile(
+    @Res() res: Response,
+    @Param('name_file') name_file: string,
+  ) {
+    const streaming = this.monitoringService.getImageFile(name_file);
+    streaming.pipe(res as never);
   }
 }

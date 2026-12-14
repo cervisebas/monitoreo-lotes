@@ -105,4 +105,10 @@ export class MonitoringService {
       imagenes: _imagenes_monitoreo,
     };
   }
+
+  public getImageFile(nameFile: string) {
+    const _path = path.resolve(process.cwd(), 'assets', 'monitoreo', nameFile);
+
+    return fs.createReadStream(_path);
+  }
 }
