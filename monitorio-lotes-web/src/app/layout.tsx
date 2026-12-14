@@ -2,11 +2,12 @@ import type { Metadata, Viewport } from 'next';
 import { AppShell } from '@lib/layout/app-shell';
 import { geistMono, geistSans } from './fonts';
 import { clsx } from 'clsx';
+import { MonitoringInfoSheetHost } from '@/app/monitoring/panel/MonitoringInfoSheetHost';
 import StoreProvider from '@/lib/store/provider/StoreProvider';
 import DatabaseInitializerLoader from '@/lib/database/components/DatabaseInitializerLoader';
 import SyncDatabaseLoader from '@/lib/data/components/SyncDatabaseLoader';
-import { MonitoringInfoSheetHost } from '@/app/monitoring/panel/MonitoringInfoSheetHost';
 import GlobalComponentsLoader from '@/lib/global/GlobalComponentsLoader';
+import ServiceWorkerRegister from '@/lib/workers/ServiceWorkerRegister';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import '@/lib/fontawesome';
 import './globals.css';
@@ -35,6 +36,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       )}
     >
       <body className={'min-h-full flex flex-col'}>
+        <ServiceWorkerRegister />
+
         <StoreProvider>
           <AppShell>{children}</AppShell>
         </StoreProvider>

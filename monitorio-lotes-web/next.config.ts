@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
     agentUpgrade: false,
     agentFeedback: false,
   },
-  allowedDevOrigins: ['192.168.1.40'],
+  allowedDevOrigins: ['192.168.1.35'],
   reactCompiler: true,
   turbopack: {
     rules: {
