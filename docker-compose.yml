@@ -3,7 +3,7 @@ services:
     image: alpine/openssl:latest
     entrypoint: ["/bin/sh", "-c"]
     command:
-      - "if [ ! -s /certs/localhost.pem ] || [ ! -s /certs/localhost-key.pem ]; then openssl req -x509 -nodes -days 825 -newkey rsa:2048 -keyout /certs/localhost-key.pem -out /certs/localhost.pem -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'; fi"
+      - "if [ ! -s /certs/localhost.pem ] || [ ! -s /certs/localhost-key.pem ] || [ \"$$(cat /certs/local-ip 2>/dev/null)\" != \"${LOCAL_IP}\" ]; then openssl req -x509 -nodes -days 825 -newkey rsa:2048 -keyout /certs/localhost-key.pem -out /certs/localhost.pem -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1,IP:${LOCAL_IP}'; echo '${LOCAL_IP}' > /certs/local-ip; fi"
     volumes:
       - tls-certs:/certs
 
@@ -26,7 +26,7 @@ services:
       context: .
       dockerfile: monitorio-lotes-web/Dockerfile
       args:
-        NEXT_PUBLIC_API_URL: https://localhost:3001
+        NEXT_PUBLIC_API_URL: https://${LOCAL_IP:?Ejecuta .\\iniciar-docker.ps1 para detectar la IP local}:3001
     environment:
       HOSTNAME: 0.0.0.0
       PORT: 3000
@@ -50,7 +50,7 @@ services:
       PORT: 3001
       HTTPS_KEY_PATH: /certs/localhost-key.pem
       HTTPS_CERT_PATH: /certs/localhost.pem
-      CORS_ORIGIN: https://localhost:3000
+      CORS_ORIGIN: https://${LOCAL_IP}:3000,https://localhost:3000
       DB_URL: database
       DB_PORT: 5432
       DB_USER: monitoreo
