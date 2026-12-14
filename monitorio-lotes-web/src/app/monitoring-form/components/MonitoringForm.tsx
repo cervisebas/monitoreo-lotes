@@ -18,6 +18,7 @@ import { MonitoreoQuery } from '@/lib/database/queries/MonitoreoQuery';
 import { useMonitoringFormData } from '../hooks/useMonitoringFormData';
 import { validateFiles } from '../utils/validateFiles';
 import { formatFileSize } from '../utils/formatFileSize';
+import imageCompression from 'browser-image-compression';
 
 type MonitoringFormValues = {
   idPlaga: string;
@@ -88,10 +89,26 @@ export function MonitoringForm({ loteId }: MonitoringFormProps) {
 
     const idPlaga = Number(values.idPlaga);
     const observacion = values.observacion.trim();
-    const archivos = values.archivos ? Array.from(values.archivos) : [];
+    let archivos = values.archivos ? Array.from(values.archivos) : [];
     const id = MonitoreoQuery.getNextId();
 
     refDialogLoading.current?.open({ message: 'Guardando monitoreo...' });
+
+    try {
+      archivos = await Promise.all(
+        archivos.map((archivo) => {
+          return imageCompression(archivo, {
+            maxSizeMB: 1,
+            maxWidthOrHeight: 1920,
+            useWebWorker: true,
+            fileType: 'image/webp',
+            initialQuality: 0.8,
+          });
+        }),
+      );
+    } catch (error) {
+      console.error(error);
+    }
 
     try {
       await MonitoreoQuery.create({
