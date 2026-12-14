@@ -14,8 +14,10 @@ import {
   refLoteActionsSheet,
   refMap,
   refMarker,
+  refSelectLoteSheet,
 } from '../constants/Refs';
 import { LoteActionsSheet } from '../panel/LoteActionsSheet';
+import { SelectLoteSheet } from '../panel/SelectLoteSheet';
 import { MoreOptions } from './MoreOptions';
 import OfflineTileLayer from './OfflineTileLayer';
 import 'leaflet/dist/leaflet.css';
@@ -119,6 +121,10 @@ export default function ClientMapContent() {
         onListMonitorings={(value) =>
           router.push(`/monitoring-list?loteId=${value.id}`)
         }
+      />
+      <SelectLoteSheet
+        ref={refSelectLoteSheet}
+        onSelect={(lote) => router.push(`/monitoring-form?loteId=${lote.id}`)}
       />
     </div>
   );
