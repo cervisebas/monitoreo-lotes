@@ -1,4 +1,4 @@
-import { eq, sql } from 'drizzle-orm';
+import { desc, eq, sql } from 'drizzle-orm';
 import { db } from '../client';
 import {
   MonitoreoSchema,
@@ -33,6 +33,23 @@ export class MonitoreoQuery {
       .from(MonitoreoSchema)
       .where(eq(MonitoreoSchema.idLote, idLote))
       .orderBy(MonitoreoSchema.id);
+  }
+
+  /** Obtiene el siguiente ID disponible para un monitoreo local. */
+  public static getNextId() {
+    let semilla = (Date.now() ^ 0x5deece66d) >>> 0;
+
+    const mezclar = () => {
+      semilla = (semilla * 1664525 + 1013904223) >>> 0;
+      return semilla / 4294967296;
+    };
+
+    let digitos = String(Math.floor(mezclar() * 9) + 1);
+    for (let i = 0; i < 15; i++) {
+      digitos += Math.floor(mezclar() * 10);
+    }
+
+    return Number(BigInt(digitos));
   }
 
   /** Crea un monitoreo (actualiza si ya existe por id). */

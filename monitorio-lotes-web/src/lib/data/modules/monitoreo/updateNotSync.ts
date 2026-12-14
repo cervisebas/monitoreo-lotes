@@ -19,6 +19,8 @@ export async function updateNotSync() {
           id: image.idMonitoreo,
           archivo: image.archivo,
         })),
+      }).then(async () => {
+        await MonitoreoQuery.update(monitoring.id, { synchronized: true });
       }),
     );
   }

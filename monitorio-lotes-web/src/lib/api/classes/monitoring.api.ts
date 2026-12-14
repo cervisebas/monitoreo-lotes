@@ -47,7 +47,7 @@ export class MonitoringApi extends HttpClient {
       'archivos',
       JSON.stringify(
         payload.archivos.map(({ id, archivo }) => ({
-          id,
+          id: Number(id),
           archivo: archivo.name,
         })),
       ),

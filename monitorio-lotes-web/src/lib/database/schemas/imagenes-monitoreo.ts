@@ -1,7 +1,6 @@
 import { sql } from 'drizzle-orm';
 import {
   blob,
-  integer,
   primaryKey,
   sqliteTable,
   text,
@@ -11,7 +10,7 @@ import { MonitoreoSchema } from './monitoreo';
 export const ImagenesMonitoreoSchema = sqliteTable(
   'imagenes_monitoreo',
   {
-    idMonitoreo: integer('id_monitoreo')
+    idMonitoreo: blob('id_monitoreo', { mode: 'bigint' })
       .notNull()
       .references(() => MonitoreoSchema.id, { onDelete: 'cascade' }),
     nombre: text('nombre').notNull(),

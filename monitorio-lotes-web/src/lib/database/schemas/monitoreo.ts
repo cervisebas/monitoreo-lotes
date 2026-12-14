@@ -1,10 +1,10 @@
 import { sql } from 'drizzle-orm';
-import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { blob, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
 import { LotesSchema } from './lotes';
 import { PlagasSchema } from './plagas';
 
 export const MonitoreoSchema = sqliteTable('monitoreo', {
-  id: integer('id').primaryKey(),
+  id: blob('id', { mode: 'bigint' }).primaryKey(),
   idLote: integer('id_lote')
     .notNull()
     .references(() => LotesSchema.id),
