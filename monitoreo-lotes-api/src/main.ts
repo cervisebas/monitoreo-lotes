@@ -3,17 +3,20 @@ import { AppModule } from './app.module.js';
 import { ValidationPipe } from '@nestjs/common';
 import { initializeDatabase } from '@/database/migrate.js';
 import { syncPlots } from './tasks/syncPlots.js';
-import { readFileSync } from 'node:fs';
+import fs from 'node:fs';
 
 async function bootstrap() {
   await initializeDatabase();
   await syncPlots();
 
   const app = await NestFactory.create(AppModule, {
-    httpsOptions: {
-      key: readFileSync(process.env.HTTPS_KEY_PATH ?? '/certs/localhost-key.pem'),
-      cert: readFileSync(process.env.HTTPS_CERT_PATH ?? '/certs/localhost.pem'),
-    },
+    httpsOptions:
+      process.env.HTTPS_KEY_PATH && process.env.HTTPS_CERT_PATH
+        ? {
+            key: fs.readFileSync(process.env.HTTPS_KEY_PATH),
+            cert: fs.readFileSync(process.env.HTTPS_CERT_PATH),
+          }
+        : undefined,
   });
 
   // Permite que el frontend consuma la API mediante HTTPS.
