@@ -1,19 +1,19 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { MapContainer, Marker } from 'react-leaflet';
 import { useGeolocation } from '../hooks/useGeolocation';
 import { MapIcon } from '../constants/MapIcon';
-import { Marker as NativeMarker } from 'leaflet';
 import { ManualLocation } from './ManualLocation';
 import { MapAlerts } from './MapAlerts';
 import { GeoJsonMap } from './GeoJsonMap';
-import { refLoteActionsSheet, refMap } from '../constants/Refs';
+import { refGeoJsonMap, refLoteActionsSheet, refMap, refMarker } from '../constants/Refs';
+import { LoteActionsSheet } from '../panel/LoteActionsSheet';
+import { MoreOptions } from './MoreOptions';
 import OfflineTileLayer from './OfflineTileLayer';
 import 'leaflet/dist/leaflet.css';
 import 'leaflet.offline';
 import '../styles/map.css';
-import { LoteActionsSheet } from '../panel/LoteActionsSheet';
 
 export default function ClientMapContent() {
   const {
@@ -30,8 +30,6 @@ export default function ClientMapContent() {
 
   const nav_latitude = manualLocation.enabled ? manualLocation.latitude : latitude;
   const nav_longitude = manualLocation.enabled ? manualLocation.longitude : longitude;
-
-  const refMarker = useRef<NativeMarker>(null);
 
   useEffect(() => {
     setTimeout(() => {
@@ -93,9 +91,10 @@ export default function ClientMapContent() {
           }
         />
 
-        <GeoJsonMap />
+        <GeoJsonMap ref={refGeoJsonMap} />
       </MapContainer>
 
+      <MoreOptions />
       <ManualLocation />
       <LoteActionsSheet ref={refLoteActionsSheet} />
     </div>

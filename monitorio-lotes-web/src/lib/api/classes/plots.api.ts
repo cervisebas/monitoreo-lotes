@@ -25,4 +25,13 @@ export class PlotsApi extends HttpClient {
 
     return data;
   }
+
+  public static async movePlots(lat: number, lng: number) {
+    const { data } = await this.http.patch('/plots/location', {
+      latitude: lat,
+      longitude: lng,
+    });
+
+    return data;
+  }
 }

@@ -8,6 +8,7 @@ import SyncDatabaseLoader from '@/lib/data/components/SyncDatabaseLoader';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import '@/lib/fontawesome';
 import './globals.css';
+import GlobalComponents from '@/lib/global/GlobalComponents';
 
 export const metadata: Metadata = {
   title: {
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           </AppShell>
         </StoreProvider>
 
+        <GlobalComponents />
         <DatabaseInitializerLoader>
           <SyncDatabaseLoader />
         </DatabaseInitializerLoader>
