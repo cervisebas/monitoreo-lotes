@@ -9,3 +9,4 @@ tsconfig.json
 tsconfig.*.json
 next-env.d.ts
 .github/modernize
+drizzle

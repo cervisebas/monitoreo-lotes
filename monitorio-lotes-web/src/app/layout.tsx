@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { AppShell } from '@lib/layout/app-shell';
-import StoreProvider from '@/lib/store/provider/StoreProvider';
 import { geistMono, geistSans } from './fonts';
 import { clsx } from 'clsx';
+import StoreProvider from '@/lib/store/provider/StoreProvider';
+import DatabaseInitializerLoader from '@/lib/database/components/DatabaseInitializerLoader';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import '@/lib/fontawesome';
 import './globals.css';
@@ -38,6 +39,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             {children}
           </AppShell>
         </StoreProvider>
+
+        <DatabaseInitializerLoader />
       </body>
     </html>
   );
