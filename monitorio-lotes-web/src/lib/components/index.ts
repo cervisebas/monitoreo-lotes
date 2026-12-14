@@ -1,5 +1,4 @@
 export { Dialog } from '@lib/components/dialog';
-export type { DialogProps, DialogSize } from '@lib/components/dialog';
 
 export { LoadingActivity } from '@lib/components/loading-activity';
 export type {
@@ -8,7 +7,6 @@ export type {
 } from '@lib/components/loading-activity';
 
 export { DialogLoading } from '@lib/components/dialog-loading';
-export type { DialogLoadingProps } from '@lib/components/dialog-loading';
 
 export { BottomSheet } from '@lib/components/bottom-sheet';
 export type { BottomSheetProps } from '@lib/components/bottom-sheet';

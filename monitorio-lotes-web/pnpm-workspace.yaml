@@ -1,7 +1,0 @@
-allowBuilds:
-  esbuild: true
-  sharp: false
-  unrs-resolver: false
-permissions:
-  '@reduxjs/toolkit':
-    skills: false

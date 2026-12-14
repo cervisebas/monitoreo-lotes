@@ -1,0 +1,72 @@
+services:
+  certs:
+    image: alpine/openssl:latest
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - "if [ ! -s /certs/localhost.pem ] || [ ! -s /certs/localhost-key.pem ]; then openssl req -x509 -nodes -days 825 -newkey rsa:2048 -keyout /certs/localhost-key.pem -out /certs/localhost.pem -subj '/CN=localhost' -addext 'subjectAltName=DNS:localhost,IP:127.0.0.1'; fi"
+    volumes:
+      - tls-certs:/certs
+
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: monitoreo_lotes
+      POSTGRES_USER: monitoreo
+      POSTGRES_PASSWORD: monitoreo_local
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U monitoreo -d monitoreo_lotes"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  frontend:
+    build:
+      context: .
+      dockerfile: monitorio-lotes-web/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: https://localhost:3001
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+      HTTPS_KEY_PATH: /certs/localhost-key.pem
+      HTTPS_CERT_PATH: /certs/localhost.pem
+    ports:
+      - "3000:3000"
+    volumes:
+      - tls-certs:/certs:ro
+    depends_on:
+      certs:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: monitoreo-lotes-api/Dockerfile
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      HTTPS_KEY_PATH: /certs/localhost-key.pem
+      HTTPS_CERT_PATH: /certs/localhost.pem
+      CORS_ORIGIN: https://localhost:3000
+      DB_URL: database
+      DB_PORT: 5432
+      DB_USER: monitoreo
+      DB_PASSWORD: monitoreo_local
+      DB_NAME: monitoreo_lotes
+    ports:
+      - "3001:3001"
+    volumes:
+      - tls-certs:/certs:ro
+    depends_on:
+      certs:
+        condition: service_completed_successfully
+      database:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  tls-certs:
+  postgres-data:
