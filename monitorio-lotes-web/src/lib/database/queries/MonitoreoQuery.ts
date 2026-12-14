@@ -8,8 +8,11 @@ import {
 
 export class MonitoreoQuery {
   /** Obtiene todos los monitoreos. */
-  public static async getAll(): Promise<Monitoreo[]> {
-    return await db.select().from(MonitoreoSchema).orderBy(MonitoreoSchema.id);
+  public static async getAll(synchronized?: boolean): Promise<Monitoreo[]> {
+    return await db.select()
+      .from(MonitoreoSchema)
+      .orderBy(MonitoreoSchema.id)
+      .where(synchronized !== undefined ? eq(MonitoreoSchema.synchronized, synchronized) : undefined);
   }
 
   /** Obtiene un monitoreo por su ID. */

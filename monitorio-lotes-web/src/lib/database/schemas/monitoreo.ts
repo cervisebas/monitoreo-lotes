@@ -16,6 +16,9 @@ export const MonitoreoSchema = sqliteTable('monitoreo', {
   updateAt: text('update_at')
     .notNull()
     .default(sql`(CURRENT_TIMESTAMP)`),
+  synchronized: integer('synchronized', { mode: 'boolean' })
+    .notNull()
+    .default(false),
 });
 
 export type Monitoreo = typeof MonitoreoSchema.$inferSelect;

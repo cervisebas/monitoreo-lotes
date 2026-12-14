@@ -1,0 +1,1 @@
+ALTER TABLE `monitoreo` ADD `synchronized` integer DEFAULT false NOT NULL;

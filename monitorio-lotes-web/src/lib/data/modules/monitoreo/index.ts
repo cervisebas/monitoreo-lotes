@@ -1,6 +1,7 @@
 import type { Monitoring } from '@/lib/api';
 import { MonitoreoQuery } from '@/lib/database';
 import type { NuevoMonitoreo } from '@/lib/database';
+import { updateNotSync } from './updateNotSync';
 
 /**
  * Sincroniza los monitoreos desde `GET /monitoring`.
@@ -23,10 +24,12 @@ export async function syncMonitoreos(
       conteo: monitoring.conteo,
       observacion: monitoring.observacion,
       updateAt: monitoring.updateAt,
+      synchronized: true,
     });
   }
 
   await MonitoreoQuery.createMany(monitoreos);
+  await updateNotSync();
 
   return monitoreos.length;
 }
