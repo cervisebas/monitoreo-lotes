@@ -1,5 +1,5 @@
 export interface ImagenMonitoreo {
-  idMonitoreo: number;
+  idMonitoreo: bigint;
   nombre: string;
   tipo: string;
   archivo: File;

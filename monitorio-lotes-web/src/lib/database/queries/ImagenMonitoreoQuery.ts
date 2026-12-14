@@ -6,6 +6,7 @@ import {
   type NuevaImagenMonitoreoRow,
 } from '../schemas';
 import type { ImagenMonitoreo } from '../interfaces';
+import { fromDatabaseId, toBigIntId, type DatabaseId } from '../utils/id';
 
 /** El driver libsql devuelve los BLOB como `ArrayBuffer`. */
 function toBytes(value: Uint8Array | ArrayBuffer): Uint8Array<ArrayBuffer> {
@@ -15,7 +16,7 @@ function toBytes(value: Uint8Array | ArrayBuffer): Uint8Array<ArrayBuffer> {
 
 function toImagenMonitoreo(row: ImagenMonitoreoRow): ImagenMonitoreo {
   return {
-    idMonitoreo: row.idMonitoreo,
+    idMonitoreo: fromDatabaseId(row.idMonitoreo),
     nombre: row.nombre,
     tipo: row.tipo,
     archivo: new File([toBytes(row.archivo)], row.nombre, {
@@ -26,13 +27,13 @@ function toImagenMonitoreo(row: ImagenMonitoreoRow): ImagenMonitoreo {
 }
 
 async function toRow(
-  idMonitoreo: number,
+  idMonitoreo: DatabaseId,
   archivo: File,
 ): Promise<NuevaImagenMonitoreoRow> {
   const bytes = new Uint8Array(await archivo.arrayBuffer());
 
   return {
-    idMonitoreo: idMonitoreo,
+    idMonitoreo: toBigIntId(idMonitoreo),
     nombre: archivo.name,
     tipo: archivo.type,
     archivo: bytes,
@@ -43,12 +44,12 @@ async function toRow(
 export class ImagenMonitoreoQuery {
   /** Obtiene las imágenes de un monitoreo como `File`. */
   public static async getByMonitoreo(
-    idMonitoreo: number,
+    idMonitoreo: DatabaseId,
   ): Promise<ImagenMonitoreo[]> {
     const rows = await db
       .select()
       .from(ImagenesMonitoreoSchema)
-      .where(eq(ImagenesMonitoreoSchema.idMonitoreo, idMonitoreo))
+      .where(eq(ImagenesMonitoreoSchema.idMonitoreo, toBigIntId(idMonitoreo)))
       .orderBy(ImagenesMonitoreoSchema.nombre);
 
     return rows.map(toImagenMonitoreo);
@@ -56,7 +57,7 @@ export class ImagenMonitoreoQuery {
 
   /** Guarda un `File` asociado a un monitoreo (reemplaza si ya existe). */
   public static async create(
-    idMonitoreo: number,
+    idMonitoreo: DatabaseId,
     archivo: File,
   ): Promise<ImagenMonitoreo> {
     const values = await toRow(idMonitoreo, archivo);
@@ -82,7 +83,7 @@ export class ImagenMonitoreoQuery {
 
   /** Guarda varios `File` de un monitoreo (reemplaza los que ya existan). */
   public static async createMany(
-    idMonitoreo: number,
+    idMonitoreo: DatabaseId,
     archivos: File[],
   ): Promise<ImagenMonitoreo[]> {
     if (archivos.length === 0) return [];
@@ -112,23 +113,25 @@ export class ImagenMonitoreoQuery {
 
   /** Elimina una imagen concreta de un monitoreo. */
   public static async delete(
-    idMonitoreo: number,
+    idMonitoreo: DatabaseId,
     nombre: string,
   ): Promise<void> {
     await db
       .delete(ImagenesMonitoreoSchema)
       .where(
         and(
-          eq(ImagenesMonitoreoSchema.idMonitoreo, idMonitoreo),
+          eq(ImagenesMonitoreoSchema.idMonitoreo, toBigIntId(idMonitoreo)),
           eq(ImagenesMonitoreoSchema.nombre, nombre),
         ),
       );
   }
 
   /** Elimina todas las imágenes de un monitoreo. */
-  public static async deleteByMonitoreo(idMonitoreo: number): Promise<void> {
+  public static async deleteByMonitoreo(
+    idMonitoreo: DatabaseId,
+  ): Promise<void> {
     await db
       .delete(ImagenesMonitoreoSchema)
-      .where(eq(ImagenesMonitoreoSchema.idMonitoreo, idMonitoreo));
+      .where(eq(ImagenesMonitoreoSchema.idMonitoreo, toBigIntId(idMonitoreo)));
   }
 }

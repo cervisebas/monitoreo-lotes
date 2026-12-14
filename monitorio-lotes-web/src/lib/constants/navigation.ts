@@ -1,4 +1,4 @@
-import { faListCheck, faMap } from '@fortawesome/free-solid-svg-icons';
+import { faClipboardList, faMap } from '@fortawesome/free-solid-svg-icons';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 
 export type NavItem = {
@@ -16,12 +16,14 @@ export const navItems: NavItem[] = [
     fullcontent: true,
   },
   {
-    href: '/test2',
-    label: 'Test 2',
-    icon: faListCheck,
+    href: '/monitoring',
+    label: 'Monitoreos',
+    icon: faClipboardList,
   },
 ];
 
 export function getPageInfo(pathname: string) {
-  return navItems.find((item) => pathname === item.href || pathname.startsWith(`${item.href}/`));
+  return navItems.find(
+    (item) => pathname === item.href || pathname.startsWith(`${item.href}/`),
+  );
 }

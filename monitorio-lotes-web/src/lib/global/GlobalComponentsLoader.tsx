@@ -2,8 +2,8 @@
 
 import dynamic from 'next/dynamic';
 
-const ClientMap = dynamic(() => import('./GlobalComponents'), {
+const GlobalComponentsLoader = dynamic(() => import('./GlobalComponents'), {
   ssr: false,
 });
 
-export default ClientMap;
+export default GlobalComponentsLoader;

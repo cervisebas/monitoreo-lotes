@@ -60,12 +60,15 @@ export class MonitoringService {
       .onConflictDoNothing({
         target: [monitoreo.id],
       });
-    await db
-      .insert(imagenesMonitoreo)
-      .values(_images)
-      .onConflictDoNothing({
-        target: [imagenesMonitoreo.archivo, imagenesMonitoreo.idMonitoreo],
-      });
+
+    if (_images.length) {
+      await db
+        .insert(imagenesMonitoreo)
+        .values(_images)
+        .onConflictDoNothing({
+          target: [imagenesMonitoreo.archivo, imagenesMonitoreo.idMonitoreo],
+        });
+    }
   }
 
   public async monitoringList(lote_id?: number) {

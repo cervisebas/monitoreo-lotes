@@ -5,10 +5,11 @@ import { clsx } from 'clsx';
 import StoreProvider from '@/lib/store/provider/StoreProvider';
 import DatabaseInitializerLoader from '@/lib/database/components/DatabaseInitializerLoader';
 import SyncDatabaseLoader from '@/lib/data/components/SyncDatabaseLoader';
+import { MonitoringInfoSheetHost } from '@/app/monitoring/panel/MonitoringInfoSheetHost';
+import GlobalComponentsLoader from '@/lib/global/GlobalComponentsLoader';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import '@/lib/fontawesome';
 import './globals.css';
-import GlobalComponents from '@/lib/global/GlobalComponents';
 
 export const metadata: Metadata = {
   title: {
@@ -27,22 +28,19 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang={'es'}
-      className={
-        clsx(
-          geistSans.variable,
-          geistMono.variable,
-          'h-full antialiased',
-        )
-      }
+      className={clsx(
+        geistSans.variable,
+        geistMono.variable,
+        'h-full antialiased',
+      )}
     >
       <body className={'min-h-full flex flex-col'}>
         <StoreProvider>
-          <AppShell>
-            {children}
-          </AppShell>
+          <AppShell>{children}</AppShell>
         </StoreProvider>
 
-        <GlobalComponents />
+        <GlobalComponentsLoader />
+        <MonitoringInfoSheetHost />
         <DatabaseInitializerLoader>
           <SyncDatabaseLoader />
         </DatabaseInitializerLoader>

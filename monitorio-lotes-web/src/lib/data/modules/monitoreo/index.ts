@@ -18,7 +18,7 @@ export async function syncMonitoreos(
     if (!monitoring.plaga) continue;
 
     monitoreos.push({
-      id: monitoring.id,
+      id: BigInt(monitoring.id),
       idLote: monitoring.lote.id,
       idPlaga: monitoring.plaga.id,
       conteo: monitoring.conteo,

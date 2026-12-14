@@ -29,7 +29,7 @@ export interface Monitoring {
 /** Archivo que se envía al crear un monitoreo. */
 export interface MonitoringFile {
   /** Id que la API asocia al archivo dentro de la tabla de imágenes. */
-  id: number;
+  id: number | bigint;
   archivo: File;
 }
 
@@ -39,7 +39,7 @@ export interface MonitoringFile {
  * y una descripción JSON con el id/nombre de cada archivo.
  */
 export interface CreateMonitoringPayload {
-  id: number;
+  id: number | bigint;
   id_lote: number;
   id_plaga: number;
   conteo: number;
