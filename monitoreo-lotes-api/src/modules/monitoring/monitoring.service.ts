@@ -64,46 +64,38 @@ export class MonitoringService {
   }
 
   public async monitoringList(lote_id?: number) {
-    const [query] = await db
+    const query = await db
       .select()
       .from(monitoreo)
       .leftJoin(lotes, eq(lotes.id, monitoreo.idLote))
       .leftJoin(cultivos, eq(cultivos.id, lotes.idCultivo))
       .leftJoin(plagas, eq(plagas.id, monitoreo.idPlaga))
-      .where(lote_id ? eq(lotes.id, lote_id) : eq(monitoreo.id, monitoreo.id));
+      .where(lote_id !== undefined ? eq(lotes.id, lote_id) : undefined);
 
-    const {
-      monitoreo: _monitoreo,
-      lotes: _lote,
-      cultivo: _cultivo,
-      plagas: _plaga,
-    } = query;
-
-    const [_imagenes_monitoreo] = await db.select().from(imagenesMonitoreo);
-
-    return {
-      // Info del monitoreo
-      id: _monitoreo.id,
-      conteo: _monitoreo.conteo,
-      observacion: _monitoreo.observacion,
-      updateAt: _monitoreo.updateAt,
-
-      // info del lote
-      lote: {
-        id: _lote!.id,
-        nombre: _lote!.nombre,
-        updateAt: _lote!.updateAt,
-
-        // Info del cultivo
+    return query.map(
+      ({
+        monitoreo: _monitoreo,
+        lotes: _lotes,
         cultivo: _cultivo,
-      },
+        plagas: _plagas,
+      }) => ({
+        id: _monitoreo.id,
+        conteo: _monitoreo.conteo,
+        observacion: _monitoreo.observacion,
+        updateAt: _monitoreo.updateAt,
 
-      // Info de la plaga
-      plaga: _plaga,
+        lote: _lotes
+          ? {
+              id: _lotes.id,
+              nombre: _lotes.nombre,
+              updateAt: _lotes.updateAt,
+              cultivo: _cultivo,
+            }
+          : null,
 
-      // Arreglo de imagenes
-      imagenes: _imagenes_monitoreo,
-    };
+        plaga: _plagas,
+      }),
+    );
   }
 
   public getImageFile(nameFile: string) {
