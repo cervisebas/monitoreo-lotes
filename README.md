@@ -1,5 +1,38 @@
 # Sistema de monitoreo
 
+## Capturas de pantalla
+<div style="gap: 2rem; display: flex; flex-direction: row;">
+  <div style="display: flex; flex-direction: column;">
+    <img src="images/mapa.png" alt="Pantalla mapa" width="150"/>
+    <em>Pantalla del mapa</em>
+  </div>
+
+  <div style="display: flex; flex-direction: column;">
+    <img src="images/monitoreos.png" alt="Pantalla monitoreos pendientes" width="150"/>
+    <em>Pantalla de monitoreos pendientes</em>
+  </div>
+</div>
+
+<div style="gap: 2rem; display: flex; flex-direction: row;">
+  <div style="display: flex; flex-direction: column;">
+    <img src="images/nuevo-monitoreo.png" alt="Pantalla nuevo monitoreo" width="150"/>
+    <em>Pantalla de nuevo monitoreo</em>
+  </div>
+
+  <div style="display: flex; flex-direction: column;">
+    <img src="images/monitoreos-lista.png" alt="Pantalla lista de monitoreos de un lote" width="150"/>
+    <em>Pantalla de lista de monitoreos de un lote</em>
+  </div>
+</div>
+
+<div style="gap: 2rem; display: flex; flex-direction: row;">
+  <div style="display: flex; flex-direction: column;">
+    <img src="images/mensaje-carga-error.png" alt="Prueba de mensaje de error de carga de monitoreo" width="150"/>
+    <em>Prueba de mensaje de error de carga de monitoreo</em>
+  </div>
+</div>
+
+
 ## Entorno de desarrollo
 Para el desarrollo de este sistema se utilizo:
 * **Node.js**: v24.21.0
