@@ -59,6 +59,8 @@ Y para iniciar el proyecto en modo produccion:
 ```
 Este archivo obtiene la ip local del equipo para configurar los Dockerfile.
 <br>
+<span style="color: red;">¡Dentro del archivo hay un comentario por si solo se quiere ejecutar en local!</span>
+<br>
 
 *(Es necesario tener Docker instalado)*
 

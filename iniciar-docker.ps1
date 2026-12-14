@@ -11,6 +11,8 @@ if (-not $localIp) {
   throw 'No se pudo detectar la IP IPv4 local de la red.'
 }
 
+# En caso de ejecutar solo local
+# $localIp = "localhost"
 $env:LOCAL_IP = $localIp
 Write-Host "Iniciando Docker para https://${localIp}:3000"
 docker compose up --build -d
