@@ -26,7 +26,7 @@ export class MonitoringService {
   ) {
     // Verficamos si existe el directorio donde se guardaran las imagenes
     const save_dir = path.resolve(process.cwd(), 'assets', 'monitoreo');
-    if (fs.existsSync(save_dir)) {
+    if (!fs.existsSync(save_dir)) {
       fs.mkdirSync(save_dir);
     }
 
@@ -37,18 +37,17 @@ export class MonitoringService {
     }[] = [];
     for (const archivo of archivos) {
       fs.writeFileSync(
-        path.resolve(save_dir, archivo.archivo.filename),
+        path.resolve(save_dir, archivo.archivo.originalname),
         archivo.archivo.buffer,
         'binary',
       );
 
       _images.push({
         idMonitoreo: id,
-        archivo: archivo.archivo.filename,
+        archivo: archivo.archivo.originalname,
       });
     }
 
-    await db.insert(imagenesMonitoreo).values(_images);
     await db
       .insert(monitoreo)
       .values({
@@ -60,6 +59,12 @@ export class MonitoringService {
       })
       .onConflictDoNothing({
         target: [monitoreo.id],
+      });
+    await db
+      .insert(imagenesMonitoreo)
+      .values(_images)
+      .onConflictDoNothing({
+        target: [imagenesMonitoreo.archivo, imagenesMonitoreo.idMonitoreo],
       });
   }
 

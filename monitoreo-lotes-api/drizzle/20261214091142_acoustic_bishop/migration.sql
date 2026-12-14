@@ -1,0 +1,1 @@
+ALTER TABLE "imagenes_monitoreo" ALTER COLUMN "id_monitoreo" SET DATA TYPE bigint USING "id_monitoreo"::bigint;

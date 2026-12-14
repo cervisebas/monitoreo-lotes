@@ -1,10 +1,10 @@
-import { integer, pgTable, primaryKey, varchar } from 'drizzle-orm/pg-core';
+import { bigint, pgTable, primaryKey, varchar } from 'drizzle-orm/pg-core';
 import { monitoreo } from './monitoreo.schema.js';
 
 export const imagenesMonitoreo = pgTable(
   'imagenes_monitoreo',
   {
-    idMonitoreo: integer('id_monitoreo')
+    idMonitoreo: bigint('id_monitoreo', { mode: 'number' })
       .notNull()
       .references(() => monitoreo.id, { onDelete: 'cascade' }),
     archivo: varchar('archivo', { length: 255 }).notNull(),

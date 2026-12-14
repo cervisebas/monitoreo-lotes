@@ -1,9 +1,15 @@
-import { integer, pgTable, timestamp, varchar } from 'drizzle-orm/pg-core';
+import {
+  bigint,
+  integer,
+  pgTable,
+  timestamp,
+  varchar,
+} from 'drizzle-orm/pg-core';
 import { lotes } from './lote.schema.js';
 import { plagas } from './plaga.schema.js';
 
 export const monitoreo = pgTable('monitoreo', {
-  id: integer('id').primaryKey().unique(),
+  id: bigint('id', { mode: 'number' }).primaryKey().unique(),
   idLote: integer('id_lote')
     .notNull()
     .references(() => lotes.id),

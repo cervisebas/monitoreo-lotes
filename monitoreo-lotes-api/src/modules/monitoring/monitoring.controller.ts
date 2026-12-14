@@ -22,6 +22,7 @@ export class MonitoringController {
     @UploadedFiles() files: Express.Multer.File[],
     @Body() data: CreateMonitoringBody,
   ) {
+    data.archivos = JSON.parse(data.archivos as never);
     await this.monitoringService.saveMonitoring(
       data.id,
       data.id_lote,
@@ -30,7 +31,7 @@ export class MonitoringController {
       data.observacion,
       files.map((file) => {
         const info = data.archivos.find(
-          (archivo) => archivo.archivo === file.filename,
+          (archivo) => archivo.archivo === file.originalname,
         );
 
         return {

@@ -1,0 +1,39 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "6cfb0457-69cd-48b8-aea1-41639cf730fa",
+  "prevIds": [
+    "5c5f4711-9338-4c3e-a000-c62160ff5095"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "imagenes_monitoreo",
+        "id_monitoreo"
+      ],
+      "writes": [
+        "s|colprop|public.imagenes_monitoreo.id_monitoreo.type",
+        "s|colprop|public.imagenes_monitoreo.id_monitoreo.default"
+      ],
+      "reads": [
+        "n|tbl|public.imagenes_monitoreo",
+        "n|sch|public",
+        "n|col|public.imagenes_monitoreo.id_monitoreo"
+      ],
+      "sqlHash": "8aabf456fc25d342"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"imagenes_monitoreo\",\"id_monitoreo\"]",
+      "set": {
+        "type": "bigint"
+      }
+    }
+  ]
+}
