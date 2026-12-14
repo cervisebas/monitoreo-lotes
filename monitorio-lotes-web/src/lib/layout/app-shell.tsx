@@ -1,11 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Header } from '@lib/layout/header';
 import { Sidebar } from '@lib/layout/sidebar';
 import { useMediaQuery } from '@lib/hooks/useMediaQuery';
-import { getPageInfo } from '@lib/constants/navigation';
+import { getPageInfo, hasBackNavigation } from '@lib/constants/navigation';
 import clsx from 'clsx';
 
 type AppShellProps = {
@@ -14,6 +14,7 @@ type AppShellProps = {
 
 export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
+  const router = useRouter();
   const isDesktop = useMediaQuery('(min-width: 768px)');
   const [sidebarState, setSidebarState] = useState({
     open: false,
@@ -21,6 +22,7 @@ export function AppShell({ children }: AppShellProps) {
   });
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const pageInfo = getPageInfo(pathname);
+  const showBackButton = hasBackNavigation(pathname);
 
   // Se cierra solo si cambia la ruta, sin efectos ni renders en cascada.
   const isSidebarOpen = sidebarState.open && sidebarState.pathname === pathname;
@@ -36,6 +38,16 @@ export function AppShell({ children }: AppShellProps) {
       menuButtonRef.current?.focus({ preventScroll: true });
     }
   }, [isDesktop]);
+
+  // Vuelve a la pantalla anterior o al mapa si no hay historial.
+  const goBack = useCallback(() => {
+    if (window.history.length > 1) {
+      router.back();
+      return;
+    }
+
+    router.push('/map');
+  }, [router]);
 
   // Bloquea el scroll y permite cerrar con Escape mientras el menú está abierto.
   useEffect(() => {
@@ -86,26 +98,20 @@ export function AppShell({ children }: AppShellProps) {
           isSidebarOpen={isSidebarOpen}
           onOpenMenu={openSidebar}
           menuButtonRef={menuButtonRef}
+          onBack={showBackButton ? goBack : undefined}
         />
 
         <main
           id={'contenido'}
-          className={
-            clsx(
-              'flex-1',
-              {
-                'px-4 py-6 sm:px-6 sm:py-8 lg:px-8': !pageInfo?.fullcontent,
-              },
-            )
-          }
+          className={clsx('flex-1', {
+            'px-4 py-6 sm:px-6 sm:py-8 lg:px-8': !pageInfo?.fullcontent,
+          })}
         >
           <div
-            className={
-              clsx({
-                'mx-auto w-full max-w-5xl': !pageInfo?.fullcontent,
-                'size-full': pageInfo?.fullcontent,
-              })
-            }
+            className={clsx({
+              'mx-auto w-full max-w-5xl': !pageInfo?.fullcontent,
+              'size-full': pageInfo?.fullcontent,
+            })}
           >
             {children}
           </div>

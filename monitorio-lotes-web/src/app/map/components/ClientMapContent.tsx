@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { MapContainer, Marker } from 'react-leaflet';
 import { useGeolocation } from '../hooks/useGeolocation';
 import { MapIcon } from '../constants/MapIcon';
@@ -8,7 +9,12 @@ import { ManualLocation } from './ManualLocation';
 import { MapAlerts } from './MapAlerts';
 import { GeoJsonMap } from './GeoJsonMap';
 import { DetectLocationWithinLote } from './DetectLocationWithinLote';
-import { refGeoJsonMap, refLoteActionsSheet, refMap, refMarker } from '../constants/Refs';
+import {
+  refGeoJsonMap,
+  refLoteActionsSheet,
+  refMap,
+  refMarker,
+} from '../constants/Refs';
 import { LoteActionsSheet } from '../panel/LoteActionsSheet';
 import { MoreOptions } from './MoreOptions';
 import OfflineTileLayer from './OfflineTileLayer';
@@ -18,6 +24,7 @@ import '../styles/map.css';
 import { AddNewMonitoring } from './AddNewMonitoring';
 
 export default function ClientMapContent() {
+  const router = useRouter();
   const {
     watching,
     error,
@@ -30,8 +37,12 @@ export default function ClientMapContent() {
     showPermissionPrompt,
   } = useGeolocation();
 
-  const nav_latitude = manualLocation.enabled ? manualLocation.latitude : latitude;
-  const nav_longitude = manualLocation.enabled ? manualLocation.longitude : longitude;
+  const nav_latitude = manualLocation.enabled
+    ? manualLocation.latitude
+    : latitude;
+  const nav_longitude = manualLocation.enabled
+    ? manualLocation.longitude
+    : longitude;
 
   useEffect(() => {
     setTimeout(() => {
@@ -71,9 +82,8 @@ export default function ClientMapContent() {
         className={'size-full z-50'}
         center={[0, 0]}
         zoom={13}
-      // scrollWheelZoom={false}
+        // scrollWheelZoom={false}
       >
-
         <OfflineTileLayer
           url={'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'}
           maxZoom={20}
@@ -101,7 +111,15 @@ export default function ClientMapContent() {
 
       <MoreOptions />
       <ManualLocation />
-      <LoteActionsSheet ref={refLoteActionsSheet} />
+      <LoteActionsSheet
+        ref={refLoteActionsSheet}
+        onCreateMonitoring={(value) =>
+          router.push(`/monitoring-form?loteId=${value.id}`)
+        }
+        onListMonitorings={(value) =>
+          router.push(`/monitoring-list?loteId=${value.id}`)
+        }
+      />
     </div>
   );
 }

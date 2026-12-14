@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { navItems } from '@lib/constants/navigation';
+import { navItems, isNavItemActive } from '@lib/constants/navigation';
 import { clsx } from 'clsx';
 
 type SidebarProps = {
@@ -28,15 +28,13 @@ export function Sidebar({ open, isDesktop, onClose }: SidebarProps) {
       id={'app-sidebar'}
       aria-label={'Navegación principal'}
       inert={!open && !isDesktop ? true : undefined}
-      className={
-        clsx(
-          'fixed top-0 bottom-0 left-0 z-999 flex w-72 max-w-[85vw] flex-col border-r border-slate-200 bg-white text-slate-600 shadow-2xl shadow-slate-900/10 transition-transform duration-300 ease-out motion-reduce:transition-none md:sticky md:top-0 md:bottom-auto md:z-auto md:h-dvh md:w-64 md:max-w-none md:translate-x-0 md:shadow-none',
-          {
-            'translate-x-0': open,
-            '-translate-x-full': !open,
-          },
-        )
-      }
+      className={clsx(
+        'fixed top-0 bottom-0 left-0 z-999 flex w-72 max-w-[85vw] flex-col border-r border-slate-200 bg-white text-slate-600 shadow-2xl shadow-slate-900/10 transition-transform duration-300 ease-out motion-reduce:transition-none md:sticky md:top-0 md:bottom-auto md:z-auto md:h-dvh md:w-64 md:max-w-none md:translate-x-0 md:shadow-none',
+        {
+          'translate-x-0': open,
+          '-translate-x-full': !open,
+        },
+      )}
     >
       {/* <div
         className={
@@ -67,8 +65,11 @@ export function Sidebar({ open, isDesktop, onClose }: SidebarProps) {
 
         <ul className={'space-y-1'}>
           {navItems.map((item) => {
-            const isActive =
-              pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const isActive = isNavItemActive(item, pathname);
+
+            if (item.noShow) {
+              return null;
+            }
 
             return (
               <li key={item.href}>
@@ -77,15 +78,15 @@ export function Sidebar({ open, isDesktop, onClose }: SidebarProps) {
                   onClick={onClose}
                   aria-current={isActive ? 'page' : undefined}
                   className={`group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${isActive
-                    ? 'bg-indigo-50 text-indigo-700'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      ? 'bg-indigo-50 text-indigo-700'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                     }`}
                 >
                   <span
                     aria-hidden={'true'}
                     className={`flex size-8 shrink-0 items-center justify-center rounded-lg transition-colors ${isActive
-                      ? 'bg-indigo-100 text-indigo-600'
-                      : 'bg-slate-100 text-slate-500 group-hover:text-slate-700'
+                        ? 'bg-indigo-100 text-indigo-600'
+                        : 'bg-slate-100 text-slate-500 group-hover:text-slate-700'
                       }`}
                   >
                     <FontAwesomeIcon icon={item.icon} className={'size-4'} />

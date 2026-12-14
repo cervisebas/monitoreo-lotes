@@ -25,12 +25,34 @@ export type MonitoringDetails = MonitoringOverview & {
   imagenes: ImagenMonitoreo[];
 };
 
-/** Carga los monitoreos que todavía no se subieron al servidor. */
-export async function getPendingMonitorings(): Promise<MonitoringOverview[]> {
+/** Monitoreos de un lote junto con los datos del lote. */
+export type LoteMonitoringOverview = {
+  lote: Lote | undefined;
+  cultivo: Cultivo | undefined;
+  items: MonitoringOverview[];
+};
+
+type LoadMonitoringsOptions = {
+  /** Si se indica, solo se traen los monitoreos en ese estado. */
+  synchronized?: boolean;
+  /** Si se indica, solo se traen los monitoreos del lote. */
+  idLote?: number;
+};
+
+/** Carga los monitoreos locales y completa sus datos relacionados. */
+async function getMonitorings({
+  synchronized,
+  idLote,
+}: LoadMonitoringsOptions): Promise<MonitoringOverview[]> {
   await ensureDatabaseReady();
 
+  const monitoreosQuery =
+    idLote !== undefined
+      ? MonitoreoQuery.getByLoteId(idLote)
+      : MonitoreoQuery.getAll(synchronized);
+
   const [monitoreos, lotes, cultivos, plagas] = await Promise.all([
-    MonitoreoQuery.getAll(false),
+    monitoreosQuery,
     LoteQuery.getAll(),
     CultivoQuery.getAll(),
     PlagaQuery.getAll(),
@@ -58,6 +80,24 @@ export async function getPendingMonitorings(): Promise<MonitoringOverview[]> {
         getMonitoringTimestamp(b.monitoreo.updateAt) -
         getMonitoringTimestamp(a.monitoreo.updateAt),
     );
+}
+
+/** Carga los monitoreos que todavía no se subieron al servidor. */
+export async function getPendingMonitorings(): Promise<MonitoringOverview[]> {
+  return getMonitorings({ synchronized: false });
+}
+
+/** Carga todos los monitoreos de un lote, sincronizados o pendientes. */
+export async function getMonitoringsByLote(
+  idLote: number,
+): Promise<LoteMonitoringOverview> {
+  const [lote, items] = await Promise.all([
+    LoteQuery.getById(idLote),
+    getMonitorings({ idLote }),
+  ]);
+  const cultivo = lote ? await CultivoQuery.getById(lote.idCultivo) : undefined;
+
+  return { lote, cultivo, items };
 }
 
 /** Carga un monitoreo completo, incluidas sus imágenes locales. */
