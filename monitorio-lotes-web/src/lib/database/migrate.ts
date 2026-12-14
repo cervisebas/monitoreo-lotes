@@ -1,5 +1,8 @@
 import { migrations } from '@drizzle/migrations';
-import { client } from './client';
+import {
+  execute,
+  executeMultiple,
+} from './wrapper/sqlite-client';
 
 const CREATE_MIGRATIONS_TABLE = `
   CREATE TABLE IF NOT EXISTS __migrations (
@@ -8,36 +11,48 @@ const CREATE_MIGRATIONS_TABLE = `
   )
 `;
 
-async function getAppliedMigrations() {
-  const result = await client.execute('SELECT name FROM __migrations');
+async function getAppliedMigrations(): Promise<Set<string>> {
+  const result = await execute(
+    'SELECT name FROM __migrations',
+    [],
+    'all',
+    'array',
+  );
 
-  return new Set(result.rows.map((row) => String(row.name)));
+  return new Set(
+    result.rows.map((row: unknown[]) => String(row[0])),
+  );
 }
 
 export async function runMigrations(): Promise<void> {
-  await client.execute('PRAGMA foreign_keys = ON');
-  await client.execute(CREATE_MIGRATIONS_TABLE);
+  try {
+    await execute('PRAGMA foreign_keys = ON', [], 'run');
 
-  const applied = await getAppliedMigrations();
+    await execute(
+      CREATE_MIGRATIONS_TABLE,
+      [],
+      'script',
+    );
 
-  for (const migration of migrations) {
-    if (applied.has(migration.name)) continue;
+    const applied = await getAppliedMigrations();
 
-    await client.executeMultiple(migration.sql);
+    for (const migration of migrations) {
+      if (applied.has(migration.name)) continue;
 
-    await client.execute({
-      sql: 'INSERT INTO __migrations (name) VALUES (?)',
-      args: [migration.name],
-    });
+      await executeMultiple(migration.sql);
+
+      await execute(
+        'INSERT INTO __migrations (name) VALUES (?)',
+        [migration.name],
+        'run',
+      );
+    }
+
+    console.log('Migración finalizada!');
+  } catch (error) {
+    console.error(error);
+    throw error;
   }
 }
 
-/**
- * Migración inicial. Quien necesite la base puede esperarla:
- *
- * ```ts
- * import { dbReady } from '@/lib/database';
- * await dbReady;
- * ```
- */
 export const dbReady = runMigrations();

@@ -197,12 +197,12 @@ importers:
       '@fortawesome/react-fontawesome':
         specifier: ^3.5.0
         version: 3.5.0(@fortawesome/fontawesome-svg-core@7.3.1)(react@19.3.1)
-      '@libsql/client-wasm':
-        specifier: ^0.18.0
-        version: 0.18.0
       '@reduxjs/toolkit':
         specifier: ^2.16.0
         version: 2.16.0(@types/react@19.3.3)(react-redux@9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1))(react@19.3.1)
+      '@sqlite.org/sqlite-wasm':
+        specifier: 3.55.0-build1
+        version: 3.55.0-build1
       axios:
         specifier: ^1.22.0
         version: 1.22.0(debug@4.4.3)
@@ -211,13 +211,16 @@ importers:
         version: 2.1.1
       drizzle-orm:
         specifier: 1.0.0-rc.6
-        version: 1.0.0-rc.6(@libsql/client-wasm@0.18.0)(zod@4.6.7)
+        version: 1.0.0-rc.6(zod@4.6.7)
       leaflet:
         specifier: ^1.9.4
         version: 1.9.4
       leaflet.offline:
         specifier: ^3.2.2
         version: 3.2.2
+      mime-types:
+        specifier: ^3.0.2
+        version: 3.0.2
       next:
         specifier: 16.5.1
         version: 16.5.1(@babel/core@7.29.17)(@types/node@20.19.43)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -240,6 +243,9 @@ importers:
       '@types/leaflet':
         specifier: ^1.9.23
         version: 1.9.23
+      '@types/mime-types':
+        specifier: ^3.0.1
+        version: 3.0.1
       '@types/node':
         specifier: ^20
         version: 20.19.43
@@ -254,7 +260,7 @@ importers:
         version: 1.0.0
       drizzle-kit:
         specifier: ^1.0.0-rc.6
-        version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@libsql/client-wasm@0.18.0)(zod@4.6.7))
+        version: 1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(zod@4.6.7))
       eslint:
         specifier: ^10
         version: 10.16.0(jiti@2.7.0)
@@ -625,14 +631,6 @@ packages:
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
 
-  '@libsql/client-wasm@0.18.0':
-    resolution: {integrity: sha512-dFdxv2vNYaOJi8paWh4Doz97+IOf5uv7k3Ql+zKeiwsbLo4OkH/NnfpUSVrNZTottGxIvOLZppm5vScyBzOGLg==}
-    bundledDependencies:
-      - '@libsql/libsql-wasm-experimental'
-
-  '@libsql/core@0.18.0':
-    resolution: {integrity: sha512-N8RR2CIpcgtbKZnXs2KVpw2lJQfinUj3I56e7qRDRpK18Hty0Rr8nr00VmFb4R/DsqOanPB/TaP3+QAQLZeXMg==}
-
   '@next/env@16.5.1':
     resolution: {integrity: sha512-D1m3eyvnEKz7i2HtYrcghprEvR5WGLI1AfVaWRmJzdWy2glqibp9r03UGhdqyR5XVKmLVvn7eABIvDDe622CgA==}
 
@@ -798,6 +796,10 @@ packages:
   '@rtsao/scc@1.1.0':
     resolution: {integrity: sha512-zt6OdqaDoOnJ1ZYsCYGt9YmWzDXl4vQdKTyJev62gFhRGKdx7mcT54V9KIjg+d2wi9EXsPvAPKe7i7WjfVWB8g==}
 
+  '@sqlite.org/sqlite-wasm@3.55.0-build1':
+    resolution: {integrity: sha512-2ajHNbyUy2uYQRSRJzHOV/AofeV2Cf0EuXg/3oCvlvJa7QXurx2BEn5YiDsCpnUcilXbtc178Tf5um1ZpYZ5BA==}
+    engines: {node: '>=22'}
+
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
@@ -916,6 +918,9 @@ packages:
 
   '@types/leaflet@1.9.23':
     resolution: {integrity: sha512-rpvCoR7fQ2I4tFGIDjuyRAXl25e9YiJ9eE7AdJY5aJF8tkgg4ph3fRb9zafM6ZB1YO5LYziZQwh/vW3IOat/+Q==}
+
+  '@types/mime-types@3.0.1':
+    resolution: {integrity: sha512-xRMsfuQbnRq1Ef+C+RKaENOxXX87Ygl38W1vDfPHRku02TgQr+Qd8iivLtAMcR0KF5/29xlnFihkTlbqFrGOVQ==}
 
   '@types/node@20.19.43':
     resolution: {integrity: sha512-6oYBAi5ikg4Pl+kGsoYtawUMBT2zZMCvPNF7pVLnHZfd1zf38DRiWn/gT01RYCdUqkv7Fhr+C9ot4/tb+2sVvA==}
@@ -1959,9 +1964,6 @@ packages:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
     hasBin: true
 
-  js-base64@3.9.10:
-    resolution: {integrity: sha512-XDQbwx7/EfGJwLTer+lFIA0OD38pZ/VtRcII4KgeflAP4IwQyB7raVMF6I0f3ai+w28D9do97ggR6ARG0627Mw==}
-
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
 
@@ -2114,9 +2116,17 @@ packages:
     resolution: {integrity: sha512-sPU4uV7dYlvtWJxwwxHD0PuihVNiE7TyAbQ5SWxDCB9mUYvOgroQOwYQQOKPJ8CIbE+1ETVlOoK1UC2nU3gYvg==}
     engines: {node: '>= 0.6'}
 
+  mime-db@1.54.0:
+    resolution: {integrity: sha512-aU5EJuIN2WDemCcAp2vFBfp/m4EAhWJnUNSSw0ixs7/kXbd6Pg64EmwJkNdFhB8aWt1sH2CTXrLxo/iAGV3oPQ==}
+    engines: {node: '>= 0.6'}
+
   mime-types@2.1.35:
     resolution: {integrity: sha512-ZDY+bPm5zTTF+YpCrAU9nK0UgICYPT0QtT1NZWFv4s++TNkcgVaT0g6+4R2uI4MjQjzysHB1zxuWL50hzaeXiw==}
     engines: {node: '>= 0.6'}
+
+  mime-types@3.0.2:
+    resolution: {integrity: sha512-Lbgzdk0h4juoQ9fCKXW4by0UJqj+nOOrI9MJ1sSj4nI8aI2eo1qmvQEie4VD1glsS250n15LsWsYtCugiStS5A==}
+    engines: {node: '>=18'}
 
   minimatch@11.0.12:
     resolution: {integrity: sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==}
@@ -2914,15 +2924,6 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@libsql/client-wasm@0.18.0':
-    dependencies:
-      '@libsql/core': 0.18.0
-      js-base64: 3.9.10
-
-  '@libsql/core@0.18.0':
-    dependencies:
-      js-base64: 3.9.10
-
   '@next/env@16.5.1': {}
 
   '@next/eslint-plugin-next@16.5.1(eslint@10.16.0(jiti@2.7.0))':
@@ -3038,6 +3039,8 @@ snapshots:
 
   '@rtsao/scc@1.1.0': {}
 
+  '@sqlite.org/sqlite-wasm@3.55.0-build1': {}
+
   '@standard-schema/spec@1.1.0': {}
 
   '@standard-schema/utils@0.3.0': {}
@@ -3125,6 +3128,8 @@ snapshots:
   '@types/leaflet@1.9.23':
     dependencies:
       '@types/geojson': 7946.0.16
+
+  '@types/mime-types@3.0.1': {}
 
   '@types/node@20.19.43':
     dependencies:
@@ -3537,13 +3542,12 @@ snapshots:
     dependencies:
       esutils: 2.0.3
 
-  drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(@libsql/client-wasm@0.18.0)(zod@4.6.7)):
+  drizzle-kit@1.0.0-rc.6(drizzle-orm@1.0.0-rc.6(zod@4.6.7)):
     optionalDependencies:
-      drizzle-orm: 1.0.0-rc.6(@libsql/client-wasm@0.18.0)(zod@4.6.7)
+      drizzle-orm: 1.0.0-rc.6(zod@4.6.7)
 
-  drizzle-orm@1.0.0-rc.6(@libsql/client-wasm@0.18.0)(zod@4.6.7):
+  drizzle-orm@1.0.0-rc.6(zod@4.6.7):
     optionalDependencies:
-      '@libsql/client-wasm': 0.18.0
       zod: 4.6.7
 
   dunder-proto@1.0.1:
@@ -4196,8 +4200,6 @@ snapshots:
 
   jiti@2.7.0: {}
 
-  js-base64@3.9.10: {}
-
   js-tokens@4.0.0: {}
 
   jsesc@3.1.0: {}
@@ -4317,9 +4319,15 @@ snapshots:
 
   mime-db@1.52.0: {}
 
+  mime-db@1.54.0: {}
+
   mime-types@2.1.35:
     dependencies:
       mime-db: 1.52.0
+
+  mime-types@3.0.2:
+    dependencies:
+      mime-db: 1.54.0
 
   minimatch@11.0.12:
     dependencies:

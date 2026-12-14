@@ -1,9 +1,6 @@
 import { HttpClient } from '../http-client';
-import type {
-  CreateMonitoringPayload,
-  Monitoring,
-} from '../interfaces';
-import { normalizeList } from '../utils/monitoringUtils';
+import type { CreateMonitoringPayload, Monitoring } from '../interfaces';
+import { normalizeList, resolveMimeType } from '../utils/monitoringUtils';
 
 type MonitoringResponse = Monitoring | Monitoring[];
 
@@ -20,6 +17,21 @@ export class MonitoringApi extends HttpClient {
     );
 
     return normalizeList(data);
+  }
+
+  /**
+   * Descarga una imagen de monitoreo desde `GET /monitoring/image/:name_file`
+   * y la envuelve en un `File` para poder guardarla en la base local.
+   */
+  public static async getImageFile(nameFile: string): Promise<File> {
+    const response = await this.http.get<ArrayBuffer>(
+      `/monitoring/image/${encodeURIComponent(nameFile)}`,
+      { responseType: 'arraybuffer' },
+    );
+
+    return new File([response.data], nameFile, {
+      type: resolveMimeType(nameFile, response.headers['content-type']),
+    });
   }
 
   public static async create(payload: CreateMonitoringPayload): Promise<void> {

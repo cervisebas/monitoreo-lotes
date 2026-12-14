@@ -1,5 +1,6 @@
 'use client';
 
+import React from 'react';
 import dynamic from 'next/dynamic';
 
 const DatabaseInitializer = dynamic(
@@ -7,6 +8,14 @@ const DatabaseInitializer = dynamic(
   { ssr: false },
 );
 
-export default function DatabaseInitializerLoader() {
-  return <DatabaseInitializer />;
+interface DatabaseInitializerLoaderProps {
+  children?: React.ReactNode;
+}
+
+export default function DatabaseInitializerLoader(props: DatabaseInitializerLoaderProps) {
+  return (
+    <DatabaseInitializer>
+      {props.children}
+    </DatabaseInitializer>
+  );
 }
