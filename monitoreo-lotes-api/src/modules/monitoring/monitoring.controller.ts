@@ -54,10 +54,13 @@ export class MonitoringController {
 
   @Get('image/:name_file')
   public getImageFile(
-    @Res() res: Response,
+    @Res() res: import('express').Response,
     @Param('name_file') name_file: string,
   ) {
-    const streaming = this.monitoringService.getImageFile(name_file);
-    streaming.pipe(res as never);
+    return this.monitoringService.getImageFile(name_file).then((image) => {
+      if (!image) return res.status(404).send();
+      res.setHeader('Content-Type', image.contentType);
+      return res.end(Buffer.from(image.body));
+    });
   }
 }

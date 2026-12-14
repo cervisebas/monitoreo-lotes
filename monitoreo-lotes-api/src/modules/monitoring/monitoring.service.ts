@@ -1,7 +1,6 @@
 import { Injectable } from '@nestjs/common';
-import path from 'path';
-import fs from 'fs';
 import { db } from '@/database/index.js';
+import { getWorkerBindings } from '@/cloudflare-runtime.js';
 import {
   cultivos,
   imagenesMonitoreo,
@@ -24,22 +23,16 @@ export class MonitoringService {
       archivo: Express.Multer.File;
     }[],
   ) {
-    // Verficamos si existe el directorio donde se guardaran las imagenes
-    const save_dir = path.resolve(process.cwd(), 'assets', 'monitoreo');
-    if (!fs.existsSync(save_dir)) {
-      fs.mkdirSync(save_dir);
-    }
-
     // Guardar imagenes
     const _images: {
       idMonitoreo: number;
       archivo: string;
     }[] = [];
     for (const archivo of archivos) {
-      fs.writeFileSync(
-        path.resolve(save_dir, archivo.archivo.originalname),
+      await getWorkerBindings().STORAGE.put(
+        `monitoring/${encodeURIComponent(archivo.archivo.originalname)}`,
         archivo.archivo.buffer,
-        'binary',
+        { httpMetadata: { contentType: archivo.archivo.mimetype } },
       );
 
       _images.push({
@@ -106,9 +99,14 @@ export class MonitoringService {
     );
   }
 
-  public getImageFile(nameFile: string) {
-    const _path = path.resolve(process.cwd(), 'assets', 'monitoreo', nameFile);
-
-    return fs.createReadStream(_path);
+  public async getImageFile(nameFile: string) {
+    const object = await getWorkerBindings().STORAGE.get(
+      `monitoring/${encodeURIComponent(nameFile)}`,
+    );
+    if (!object) return null;
+    return {
+      body: await object.arrayBuffer(),
+      contentType: object.httpMetadata?.contentType ?? 'application/octet-stream',
+    };
   }
 }

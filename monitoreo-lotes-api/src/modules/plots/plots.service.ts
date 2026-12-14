@@ -3,10 +3,9 @@ import {
   Injectable,
   InternalServerErrorException,
 } from '@nestjs/common';
-import path from 'path';
-import fs from 'fs';
 import { db } from '@/database/index.js';
 import { lotes } from '@/database/schemas.js';
+import { getWorkerBindings } from '@/cloudflare-runtime.js';
 import type {
   GeoJsonCoordinates,
   GeoJsonPosition,
@@ -15,17 +14,11 @@ import type {
 
 @Injectable()
 export class PlotsService {
-  private readonly filePath = path.resolve(
-    process.cwd(),
-    'assets',
-    'lotes.geojson',
-  );
-
-  public getGeoJsonFile(): PlotFeatureCollection {
+  public async getGeoJsonFile(): Promise<PlotFeatureCollection> {
     try {
-      const data = fs.readFileSync(this.filePath, 'utf-8');
-
-      return JSON.parse(data);
+      const object = await getWorkerBindings().STORAGE.get('plots/lotes.geojson');
+      if (!object) throw new Error('GeoJSON no está guardado en R2');
+      return await object.json<PlotFeatureCollection>();
     } catch (error) {
       console.error(error);
 
@@ -33,14 +26,15 @@ export class PlotsService {
     }
   }
 
-  public getGeoJsonMetadata() {
+  public async getGeoJsonMetadata() {
     try {
-      const stats = fs.statSync(this.filePath);
+      const object = await getWorkerBindings().STORAGE.get('plots/lotes.geojson');
+      if (!object) throw new Error('GeoJSON no está guardado en R2');
 
       return {
-        size: stats.size,
-        createdAt: stats.birthtime,
-        modifiedAt: stats.mtime,
+        size: object.size,
+        createdAt: object.uploaded,
+        modifiedAt: object.uploaded,
       };
     } catch (error) {
       console.error(error);
@@ -54,8 +48,8 @@ export class PlotsService {
    * bounding box quede sobre la ubicación recibida, manteniendo la
    * disposición relativa original entre los lotes.
    */
-  public moveGeoJsonTo(latitude: number, longitude: number) {
-    const geojson = this.getGeoJsonFile();
+  public async moveGeoJsonTo(latitude: number, longitude: number) {
+    const geojson = await this.getGeoJsonFile();
 
     const positions: GeoJsonPosition[] = [];
     for (const feature of geojson.features) {
@@ -103,7 +97,11 @@ export class PlotsService {
     };
 
     try {
-      fs.writeFileSync(this.filePath, JSON.stringify(moved, null, 2), 'utf-8');
+      await getWorkerBindings().STORAGE.put(
+        'plots/lotes.geojson',
+        JSON.stringify(moved, null, 2),
+        { httpMetadata: { contentType: 'application/geo+json' } },
+      );
     } catch (error) {
       console.error(error);
 

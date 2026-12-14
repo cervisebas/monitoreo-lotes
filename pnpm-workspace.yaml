@@ -3,3 +3,9 @@ packages:
   - "monitoreo-lotes-api"
 allowBuilds:
   esbuild: true
+  sharp: false
+  unrs-resolver: false
+  workerd: true
+permissions:
+  '@reduxjs/toolkit':
+    skills: false

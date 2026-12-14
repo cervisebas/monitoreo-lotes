@@ -1,17 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import path from 'path';
-import fs from 'fs';
 import { db } from '@/database/index.js';
 import { cultivos, lotes, plagas } from '@/database/schemas.js';
 import { sql } from 'drizzle-orm';
 
-export async function syncPlots() {
-  const lotesFile = fs.readFileSync(
-    path.resolve(process.cwd(), 'assets', 'lotes.geojson'),
-    'utf-8',
-  );
-
-  const lotesJson = JSON.parse(lotesFile);
+export async function syncPlots(lotesJson: { features: any[] }) {
 
   // Crear cultivos
   const _cultivos = Array.from(lotesJson['features']).map((item: any) => {

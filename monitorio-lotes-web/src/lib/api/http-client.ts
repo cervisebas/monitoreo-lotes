@@ -2,10 +2,9 @@ import axios, { type AxiosInstance } from 'axios';
 
 /**
  * URL base de la API de monitoreo.
- * Se puede sobreescribir con `NEXT_PUBLIC_API_URL`.
+ * El proxy del Worker web reenvía `/api` al Worker Nest mediante service binding.
  */
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? 'https://localhost:3001';
+export const API_BASE_URL = '/api';
 
 /**
  * Cliente HTTP compartido por todas las clases de la API.

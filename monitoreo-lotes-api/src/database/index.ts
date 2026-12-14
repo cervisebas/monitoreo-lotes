@@ -1,15 +1,17 @@
-import 'dotenv/config';
-import { Pool } from 'pg';
+import { Pool, type PoolConfig } from 'pg';
 import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 
-const pool = new Pool({
-  host: process.env.DB_URL,
-  port: Number(process.env.DB_PORT),
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-});
+export let pool: Pool;
+export let db!: NodePgDatabase;
 
-const db: NodePgDatabase = drizzle({ client: pool });
-
-export { pool, db };
+export function configureDatabase(connection: string | PoolConfig) {
+  if (pool) return;
+  pool = new Pool({
+    ...(typeof connection === 'string'
+      ? { connectionString: connection }
+      : connection),
+    max: 5,
+    connectionTimeoutMillis: 10_000,
+  });
+  db = drizzle({ client: pool });
+}
