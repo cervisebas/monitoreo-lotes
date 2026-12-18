@@ -60,7 +60,7 @@ export function useGeolocation() {
           setWatching(true);
           setShowPermissionPrompt(false);
 
-          const { latitude, longitude, heading } = position.coords;
+          const { latitude, longitude, heading, accuracy } = position.coords;
 
           if (heading) {
             lastHeading.current = heading;
@@ -71,6 +71,7 @@ export function useGeolocation() {
           dispatch(
             locationActions.setCoordinates({
               heading: heading ?? lastHeading.current,
+              accuracy: accuracy,
               latitude: latitude,
               longitude: longitude,
             }),
@@ -109,6 +110,7 @@ export function useGeolocation() {
     error: location.error,
     watching: watching,
     heading: location.heading,
+    accuracy: location.accuracy,
     latitude: location.latitude,
     longitude: location.longitude,
     manualLocation: location.manualLocation,

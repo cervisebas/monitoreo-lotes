@@ -5,12 +5,14 @@ const locationSlice = createSlice({
   initialState: {
     error: '',
     heading: 0,
+    accuracy: 0,
     latitude: 0,
     longitude: 0,
     permissions: false,
     deniedPermission: false,
     manualLocation: {
       enabled: false,
+      accuracy: 0,
       latitude: 0,
       longitude: 0,
     },
@@ -21,6 +23,7 @@ const locationSlice = createSlice({
     },
     setCoordinates: (state, val) => {
       state.heading = val.payload['heading'];
+      state.accuracy = val.payload['accuracy'];
       state.latitude = val.payload['latitude'];
       state.longitude = val.payload['longitude'];
     },
@@ -31,6 +34,7 @@ const locationSlice = createSlice({
       state.manualLocation.enabled = false;
     },
     setManualCoordinates: (state, val) => {
+      state.manualLocation.accuracy = val.payload['accuracy'];
       state.manualLocation.latitude = val.payload['latitude'];
       state.manualLocation.longitude = val.payload['longitude'];
     },

@@ -33,11 +33,14 @@ export function DetectLocationWithinLote() {
   const dispatch = useAppDispatch();
   const geojson = useAppSelector(selectGeoJsonData);
   const lotesEnUbicacion = useAppSelector(selectLotesEnUbicacion);
-  const { latitude, longitude, manualLocation, permissions } = useAppSelector(
+  const { latitude, longitude, accuracy, manualLocation, permissions } = useAppSelector(
     (state) => state.location,
   );
 
   const usingManualLocation = manualLocation.enabled;
+  const currentAccuracy = usingManualLocation
+    ? manualLocation.accuracy
+    : accuracy;
   const currentLatitude = usingManualLocation
     ? manualLocation.latitude
     : latitude;
@@ -92,7 +95,7 @@ export function DetectLocationWithinLote() {
 
     const lotes = geojson.features
       .filter((feature) =>
-        isPointInsidePlot(currentLatitude, currentLongitude, feature),
+        isPointInsidePlot(currentLatitude, currentLongitude, feature, currentAccuracy),
       )
       .map((feature) => feature.properties);
 
@@ -104,6 +107,7 @@ export function DetectLocationWithinLote() {
   }, [
     geojson,
     hasLocation,
+    currentAccuracy,
     currentLatitude,
     currentLongitude,
     lotesEnUbicacion,

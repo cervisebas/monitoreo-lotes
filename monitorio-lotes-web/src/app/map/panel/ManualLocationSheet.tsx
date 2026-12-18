@@ -37,7 +37,7 @@ function isValidLongitude(value: number) {
 
 export const ManualLocationSheet = forwardRef(function (props: ManualLocationSheetProps, ref: React.Ref<ManualLocationSheetRef>) {
   const dispatch = useAppDispatch();
-  const { latitude, longitude, manualLocation } = useAppSelector(
+  const { accuracy, latitude, longitude, manualLocation } = useAppSelector(
     (state) => state.location,
   );
 
@@ -45,9 +45,11 @@ export const ManualLocationSheet = forwardRef(function (props: ManualLocationShe
   const [enabled, setEnabled] = useState(manualLocation.enabled);
   const [latitudeValue, setLatitudeValue] = useState('');
   const [longitudeValue, setLongitudeValue] = useState('');
+  const [accuracyValue, setAccuracyValue] = useState('');
 
   const parsedLatitude = parseCoordinate(latitudeValue);
   const parsedLongitude = parseCoordinate(longitudeValue);
+  const parsedAccuracy = parseCoordinate(accuracyValue);
 
   const latitudeInvalid =
     enabled &&
@@ -57,19 +59,31 @@ export const ManualLocationSheet = forwardRef(function (props: ManualLocationShe
     enabled &&
     longitudeValue.trim() !== '' &&
     (parsedLongitude === null || !isValidLongitude(parsedLongitude));
+  const accuracyInvalid =
+    enabled &&
+    accuracyValue.trim() !== '' &&
+    (parsedAccuracy === null || parsedAccuracy <= 0);
 
   useImperativeHandle(
     ref,
     () => ({
       open: () => {
         setEnabled(manualLocation.enabled);
-        setLatitudeValue(toInputValue(latitude));
-        setLongitudeValue(toInputValue(longitude));
+
+        if (manualLocation.enabled) {
+          setLatitudeValue(toInputValue(manualLocation.latitude));
+          setLongitudeValue(toInputValue(manualLocation.longitude));
+          setAccuracyValue(toInputValue(manualLocation.accuracy));
+        } else {
+          setLatitudeValue(toInputValue(latitude));
+          setLongitudeValue(toInputValue(longitude));
+          setAccuracyValue(toInputValue(accuracy));
+        }
         setOpen(true);
       },
       close: () => setOpen(false),
     }),
-    [latitude, longitude, manualLocation.enabled],
+    [accuracy, latitude, longitude, manualLocation.enabled],
   );
 
   function handleClose() {
@@ -80,21 +94,26 @@ export const ManualLocationSheet = forwardRef(function (props: ManualLocationShe
   function commitManualCoordinates(
     nextLatitude: string,
     nextLongitude: string,
+    nextAccuracy: string,
   ) {
     const nextLat = parseCoordinate(nextLatitude);
     const nextLng = parseCoordinate(nextLongitude);
+    const nextAcc = parseCoordinate(nextAccuracy);
 
     if (
       nextLat === null ||
       nextLng === null ||
+      nextAcc === null ||
       !isValidLatitude(nextLat) ||
-      !isValidLongitude(nextLng)
+      !isValidLongitude(nextLng) ||
+      !isValidLongitude(nextAcc)
     ) {
       return;
     }
 
     dispatch(
       locationActions.setManualCoordinates({
+        accuracy: nextAcc,
         latitude: nextLat,
         longitude: nextLng,
       }),
@@ -124,12 +143,17 @@ export const ManualLocationSheet = forwardRef(function (props: ManualLocationShe
 
   function handleLatitudeChange(value: string) {
     setLatitudeValue(value);
-    commitManualCoordinates(value, longitudeValue);
+    commitManualCoordinates(value, longitudeValue, accuracyValue);
   }
 
   function handleLongitudeChange(value: string) {
     setLongitudeValue(value);
-    commitManualCoordinates(latitudeValue, value);
+    commitManualCoordinates(latitudeValue, value, accuracyValue);
+  }
+
+  function handleAccuracyChange(value: string) {
+    setAccuracyValue(value);
+    commitManualCoordinates(latitudeValue, longitudeValue, value);
   }
 
   return (
@@ -183,6 +207,25 @@ export const ManualLocationSheet = forwardRef(function (props: ManualLocationShe
           }
           placeholder={'-77.042793'}
           onChange={(event) => handleLongitudeChange(event.target.value)}
+        />
+
+        <TextField
+          label={'Precisión'}
+          type={'number'}
+          inputMode={'decimal'}
+          step={'any'}
+          min={-180}
+          max={180}
+          value={accuracyValue}
+          disabled={!enabled}
+          invalid={accuracyInvalid}
+          error={
+            accuracyInvalid
+              ? 'La precisión debe ser mayor o igual a 0.'
+              : undefined
+          }
+          placeholder={'10'}
+          onChange={(event) => handleAccuracyChange(event.target.value)}
         />
       </div>
     </BottomSheet>

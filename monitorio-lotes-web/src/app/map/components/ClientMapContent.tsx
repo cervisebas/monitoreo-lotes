@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { MapContainer, Marker } from 'react-leaflet';
+import { Circle, MapContainer, Marker } from 'react-leaflet';
 import { useGeolocation } from '../hooks/useGeolocation';
 import { MapIcon } from '../constants/MapIcon';
 import { ManualLocation } from './ManualLocation';
@@ -31,6 +31,7 @@ export default function ClientMapContent() {
     watching,
     error,
     heading,
+    accuracy,
     latitude,
     longitude,
     requesting,
@@ -45,6 +46,9 @@ export default function ClientMapContent() {
   const nav_longitude = manualLocation.enabled
     ? manualLocation.longitude
     : longitude;
+  const nav_accuracy = manualLocation.enabled
+    ? manualLocation.accuracy
+    : accuracy;
 
   useEffect(() => {
     setTimeout(() => {
@@ -84,7 +88,7 @@ export default function ClientMapContent() {
         className={'size-full z-50'}
         center={[0, 0]}
         zoom={13}
-        // scrollWheelZoom={false}
+      // scrollWheelZoom={false}
       >
         <OfflineTileLayer
           url={'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png'}
@@ -92,6 +96,25 @@ export default function ClientMapContent() {
           parallel={4}
         />
 
+        {/* Circulo de precision */}
+        <Circle
+          center={{
+            lat: nav_latitude,
+            lng: nav_longitude,
+          }}
+
+          radius={nav_accuracy}
+          pathOptions={{
+            color: '#3388ff',
+            fillColor: '#3388ff',
+            fillOpacity: 0.15,
+            opacity: 0.5,
+            weight: 2,
+          }}
+        />
+
+
+        {/* Marcador de navegacion */}
         <Marker
           ref={refMarker}
           position={{
