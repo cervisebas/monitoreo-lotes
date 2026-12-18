@@ -3,11 +3,11 @@ import { AppShell } from '@lib/layout/app-shell';
 import { geistMono, geistSans } from './fonts';
 import { clsx } from 'clsx';
 import { MonitoringInfoSheetHost } from '@/app/monitoring/panel/MonitoringInfoSheetHost';
+import { SerwistProvider } from './serwist';
 import StoreProvider from '@/lib/store/provider/StoreProvider';
 import DatabaseInitializerLoader from '@/lib/database/components/DatabaseInitializerLoader';
 import SyncDatabaseLoader from '@/lib/data/components/SyncDatabaseLoader';
 import GlobalComponentsLoader from '@/lib/global/GlobalComponentsLoader';
-import ServiceWorkerRegister from '@/lib/workers/ServiceWorkerRegister';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import '@/lib/fontawesome';
 import './globals.css';
@@ -36,17 +36,18 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       )}
     >
       <body className={'min-h-full flex flex-col'}>
-        <ServiceWorkerRegister />
+        <SerwistProvider swUrl={'/sw.js'}>
 
-        <StoreProvider>
-          <AppShell>{children}</AppShell>
-        </StoreProvider>
+          <StoreProvider>
+            <AppShell>{children}</AppShell>
+          </StoreProvider>
 
-        <GlobalComponentsLoader />
-        <MonitoringInfoSheetHost />
-        <DatabaseInitializerLoader>
-          <SyncDatabaseLoader />
-        </DatabaseInitializerLoader>
+          <GlobalComponentsLoader />
+          <MonitoringInfoSheetHost />
+          <DatabaseInitializerLoader>
+            <SyncDatabaseLoader />
+          </DatabaseInitializerLoader>
+        </SerwistProvider>
       </body>
     </html>
   );

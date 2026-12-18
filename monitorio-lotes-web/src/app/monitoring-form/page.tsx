@@ -1,27 +1,34 @@
-import type { Metadata } from 'next';
+'use client';
+
+import { Suspense } from 'react';
+import { useSearchParams } from 'next/navigation';
+
 import { parseLoteId } from '@/lib/utils/parseLoteId';
 import { MonitoringForm } from './components/MonitoringForm';
 
-export const metadata: Metadata = {
-  title: 'Nuevo monitoreo',
-};
+function MonitoringFormContent() {
+  const params = useSearchParams();
 
-type MonitoringFormPageProps = {
-  searchParams: Promise<{
-    loteId?: string | string[];
-    idLote?: string | string[];
-  }>;
-};
-
-export default async function MonitoringFormPage({
-  searchParams,
-}: MonitoringFormPageProps) {
-  const params = await searchParams;
-  const loteId = parseLoteId(params.loteId ?? params.idLote);
+  const loteId = parseLoteId(
+    params.getAll('loteId').length
+      ? params.getAll('loteId')
+      : params.getAll('idLote'),
+  );
 
   return (
     <div className={'space-y-4'}>
-      <MonitoringForm key={loteId ?? 'invalid'} loteId={loteId} />
+      <MonitoringForm
+        key={loteId ?? 'invalid'}
+        loteId={loteId}
+      />
     </div>
+  );
+}
+
+export default function MonitoringFormPage() {
+  return (
+    <Suspense fallback={<div>Cargando formulario...</div>}>
+      <MonitoringFormContent />
+    </Suspense>
   );
 }
