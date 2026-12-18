@@ -32,3 +32,20 @@ const serwist = new Serwist({
 });
 
 serwist.addEventListeners();
+
+// Redireccion para el modo offline
+self.addEventListener('fetch', (event) => {
+  const url = new URL(event.request.url);
+
+  if (
+    event.request.mode === 'navigate' &&
+    url.pathname === '/'
+  ) {
+    event.respondWith(
+      Response.redirect(
+        new URL('/map', self.location.origin),
+        302,
+      ),
+    );
+  }
+});
